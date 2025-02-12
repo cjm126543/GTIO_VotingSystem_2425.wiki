@@ -2,7 +2,7 @@
 Here all, decisions made regarding architecture of our voting system will be available to read.
 
 ***
-## ADR001_20250112_Elección de las herramientas
+## ADR001_20250112_EleccionDeLasHerramientasDeDesarrollo
 **Elección de herramientas de desarrollo**
 - Estado: Aprobado
 - Responsables: Carlos Jimeno e Iñigo Varela
@@ -54,3 +54,48 @@ Se ha optado por utilizar Angular con .NET y nginx para el despliegue del proyec
 ***
 
 ## ADR002_20250212_OrganizacionEquipo
+**Organización del equipo**
+- Estado: Aprobado
+- Responsables: Todo el equipo
+- Fecha: 12/02/2025
+- Historia técnica: [Issue #1](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/1)
+
+**Contexto y Planteamiento del Problema**
+
+Responde a la pregunta:
+¿Cómo es la organización de un equipo de desarrollo, mantenimiento y operaciones del proyecto votación? 
+
+Se debe decidir de qué forma organizar al equipo a la hora de desarrollar el proyecto. Resolvemos cuestiones de autoridad, organización, metodología, gestión y presentación.
+
+
+**Factores en la Decisión**
+- Eficiencia
+- Eficacia
+- Rapidez de la toma de decisión
+- Asignación de responsabilidades
+
+**Opciones Consideradas**
+- Equipo asambleario
+- Organización jerárquica
+
+**Decisión**
+
+Se ha optado por una organización jerárquica. Carlos Jimeno es el líder del equipo y quien toma las decisiones en última instancia. En general, pese a esto, se busca que el equipo alcance un acuerdo en conjunto y que participe de la toma de decisiones.
+
+**Consecuencias**
+- Positiva: Establecer una cadena de mando y autoridad claras permite tomar decisiones más rápidamente. De la misma forma, podemos ser más eficientes de forma generalizada.
+- Negativa: Los miembros del equipo sin autoridad pueden sentirse forzados a trabajar en tecnologías o frameworks que les resulten incómodos o ajenos.
+
+**Ventajas y Desventajas de las opciones**
+1. Equipo asambleario.
+- Positivo, todo el mundo tiene voz y voto.
+- Positivo, la afiliación de cada miembro del equipo con el proyecto es mayor.
+- Negativo, la igualdad de autoridad puede llevar a que no se tomen decisiones rápidamente.
+- Negativo, es posible que la heterogeneidad de propuestas comprometa la calidad del proyecto.
+2. Organización jerárquica.
+- Positivo, siempre se toman decisiones rápidas y concretas.
+- Positivo, una única visión facilita la cohesión general de todo el proyecto.
+- Negativo, todo el peso y responsabilidad recaen en el mismo individuo.
+- Negativo, resentimiento por parte de quien no tome las decisiones.
+
+
