@@ -45,7 +45,7 @@ Los miembros del equipo son:
 > A la hora de gestionar el proyecto, haremos uso principalmente de la infraestructura y de las herramientas que nos concede github. También, en materia de comunicación, de Whatsapp o de Discord. Para más información, puede referirse a la ADR correspondiente [ADR](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 ### Herramientas de gestión de la configuración del proyecto
-> La configuración del proyecto será a través de github. Haremos uso de sus herramientas de control de versiones, creación de ramas, trabajo multidispositivo, gestión de flujo y paneles kamban, entre otros. Para más información, puede referirse a la ADR correspondiente [ADR](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
+> La configuración del proyecto será a través de github. Haremos uso de sus herramientas de control de versiones, creación de ramas, trabajo multidispositivo, gestión de flujo y paneles kanban, entre otros. Para más información, puede referirse a la ADR correspondiente [ADR](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 ### Despliegue del sistema en un entorno local
 
