@@ -13,7 +13,6 @@ Here all requests for information related to our project will be available to re
     - [Herramientas de gestión de la configuración del proyecto](#herramientas-de-gestión-de-la-configuración-del-proyecto)
     - [Despliegue del sistema en un entorno local](#despliegue-del-sistema-en-un-entorno-local)
     - [Arquitectura del programa y sistema](#arquitectura-del-programa-y-sistema)
-  - [Consideraciones](#consideraciones)
 
 ## Contexto
 
