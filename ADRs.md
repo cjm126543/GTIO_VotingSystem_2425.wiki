@@ -268,3 +268,48 @@ La decisión tomada en primera instancia fue la de utilizar gitlab. Sin embargo,
 
 
 
+***
+
+## ADR006_20250216_DespliegueEntornoLocal
+**Herramientas para la gestión del proyecto y la configuración**
+- Estado: Aprobado
+- Responsables: Todo el equipo
+- Fecha: 16/02/2025
+- Historia técnica: [Issue #5](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/5)
+- Historia técnica: [Issue #9](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/9)
+
+**Contexto y Planteamiento del Problema**
+
+Responde a las preguntas:¿Cómo se despliega el sistema en un entorno de test local?
+
+Se da una explicación sobre los entornos de despliegue propuestos y los seleccionados finalmente para la prueba inicial.
+
+**Factores en la Decisión**
+
+- Sencillez de implementación
+- Capacidad de escalado
+- Conocimiento y experiencia del equipo
+
+**Opciones Consideradas**
+
+- Entorno sencillo con Xampp (phpmyadmin y mariaDB)
+- Servidor web local con nginx y posterior desarrollo desacoplado
+
+**Decisión**
+
+Con el fin de primar la agilidad de adquisición de competencias y presentar un producto mínimo viable, se ha mantenido en paralelo un desarrollo de un servidor web simple con nginx, y una página web sencilla con angular. Ambas permanencen desconectadas entre sí para posteriormente desacoplar el servidor web en un docker aislado y la aplicación web mantenerla por el equipo en un entorno de desarrollo estable.
+
+**Consecuencias**
+- Positiva: Las dependencias de recursos no son interoperables, por lo que los problemas y cambios no afectan a la otra herramienta. Se mantiene un mayor control sobre como gestionar cada uno de los recursos del entorno local.
+- Negativa: El coste de mantenimiento, desarrollo y actualizaciones de los cambios implementados es más costoso al tener que probar la integración de ambas herramientas en un futuro.
+
+**Ventajas y Desventajas de las opciones**
+
+- Entorno sencillo con Xampp (phpmyadmin y mariaDB):
+> Como ventaja, se proporciona un entorno sencillo estable en el que manejar todas las capas de la arquitectura de manera aislada pero conectada. El "plug n play" de esta herramienta permite desarrollar demos sencillas sin muchos quebraderos de cabeza. Como desventaja, el escalado con esta opción es inexistente, ya que debemos desacoplar cada una de las funcionalidades en contenedores diferentes, lo que incurre en un mayor tiempo de formación y costos de mantenimiento.
+- Servidor web local con nginx y posterior desarrollo desacoplado:
+> Como ventaja, se pueden repartir el mantenimiento de ambos componentes en diferentes integrantes del equipo (el equipo en conjunto dispone conocimientos para manejar ambos componentes). Además, el desacople desde el inicio de las herramientas y su capacidad de escalado nos permitirá en un futuro desarrollar numerosos contenedores para microservicios específicos de la aplicación web. Como desventaja, el prototipado de una demo sencilla se dispara bastante comparado con la opción anterior.
+
+**Guías de instalación y ejecución paso a paso**
+- Nginx: https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/5
+- Web simple con angular: https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/9
