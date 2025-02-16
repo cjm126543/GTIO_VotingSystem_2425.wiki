@@ -99,3 +99,60 @@ Se ha optado por una organización jerárquica. Carlos Jimeno es el líder del e
 - Negativo, resentimiento por parte de quien no tome las decisiones.
 
 
+***
+## ADR003_20250216_ComposicionEquipo
+**Composición del equipo**
+- Estado: Aprobado
+- Responsables: Todo el equipo
+- Fecha: 16/02/2025
+- Historia técnica: [Issue #2](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/1)
+
+**Contexto y Planteamiento del Problema**
+
+Responde a la pregunta:
+¿Quiénes son los miembros del equipo y cuáles son sus roles?
+
+Se debe decidir qué rol ocupará cada uno de los miembros dentro del equipo, de acuerdo a la estructura organizativa previamente definida y a las habilidades y competencias de cada uno de los miembros del mismo.
+
+
+**Factores en la Decisión**
+- Capacidad individual
+- Conocimiento de programación/redes/arquitectura
+- Expresión oral y escrita
+- Carisma y liderazgo
+
+**Opciones Consideradas**
+En el caso de las opciones consideradas, deberíamos permutar sobre cada posible rol para cada posible miembro. Para ello, en primer lugar, se establecieron los roles que queremos que existan en nuestro equipo:
+- Jefe/líder
+- Arquitecto/encargado de infraestructura y tecnología
+- Secretario/gestor de documentación
+- Desarrolladores
+
+Estos puestos se definieron de acuerdo a las necesidades del proyecto y a las capacidades de las personas que lo componen.
+
+**Decisión**
+
+Se detalla la estructura del equipo:
+![](https://github.com/cjm126543/GTIO_VotingSystem_2425/blob/test/Diagrama%20sin%20t%C3%ADtulo.drawio.png)
+
+**Consecuencias**
+- Positiva: Establecer este sistema de roles nos resultará de ayuda para separar claramente responsabilidades y trabajo pendiente. Podemos dividir de forma eficaz las tareas de acuerdo al campo de experiencia de cada uno.
+- Negativa: Una división tan estricta puede reducir la capacidad interdisciplinar intrínseca del equipo.
+
+**Ventajas y Desventajas de las opciones**
+Agrupamos por rol.
+- Jefe de equipo:
+> Carlos como jefe resulta una elección convincente y conveniente dada su mayor experiencia con proyectos similares y su buen temple a la hora de escoger equipo.
+> Algunos miembros como Miguel o Iñigo rechazaron inmediatamente el puesto de liderazgo.
+> No consideramos que existan desventajas propias de esta asignación.
+
+- Arquitecto:
+> Íñigo se ofreció a sí mismo como arquitecto líder del equipo. Lo consideramos también una decisión pertinente por el alto conocimiento técnico de este, así como por su atracción con este tipo de cuestiones.
+> No consideramos desventajas prominentes.
+
+- Secretario:
+> Miguel se ofreció voluntario para ocupar este puesto. El resto del equipo encontró correcta esta posibilidad y no se debatió más allá.
+
+- Desarrolladores:
+> Habiendo ocupado el resto de puestos, David y Mayra se quedan con el puesto de desarrollador. Ellos mismos estuvieron de acuerdo en ocupar este rol de manera conjunta, tanto por preferirlo con respecto al resto como por el hecho de que ambos ya trabajan actualmente juntos, y su tándem particular puede dar fruto
+
