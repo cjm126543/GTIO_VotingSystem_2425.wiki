@@ -33,11 +33,11 @@ se encuentra en la sección *Entrega*.
 
 ### Miembros y organización del equipo
 Los miembros del equipo son:
-* Carlos Jimeno **Jefe de equipo**
-* Íñigo Varela **Arquitecto**
-* Miguel Sagaseta de Ilúrdoz **Secretario**
-* Mayra Nogales **Desarrolladora**
-* David Muñoz **Desarollador**
+* Carlos Jimeno | **Jefe de equipo**
+* Íñigo Varela | **Arquitecto**
+* Miguel Sagaseta de Ilúrdoz | **Secretario**
+* Mayra Nogales | **Desarrolladora**
+* David Muñoz | **Desarollador**
 
 > El equipo se organizará de forma jerárquica, estableciendo roles y responsabilidades para cada uno de sus miembros. Para más información, puede referirse a la ADR correspondiente [ADR](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
