@@ -195,7 +195,7 @@ Se decide hacer uso de una arquitectura en tres capas. Se define de esta forma:
 
 **Consecuencias**
 - Positiva: Una arquitectura en tres capas es tremendamente versátil. Prácticamente cualquier sistema complejo puede traducirse a este tipo de arquitectura. Además, facilita la división del código y de las tareas, promoviendo el código limpio, facilitando su mantenimiento, haciendo sus tres partes separables e intercambiables y mejorando la seguridad estándar del sistema.
--Negativa: De entrada, puede resultar una arquitectura compleja y difícil de mantener. Se requiere un alto conocimiento para conectar correctamente las tres partes. Se requiere de una constantes verificación de los datos, tanto en front como en back.
+- Negativa: De entrada, puede resultar una arquitectura compleja y difícil de mantener. Se requiere un alto conocimiento para conectar correctamente las tres partes. Se requiere de una constantes verificación de los datos, tanto en front como en back.
 
 **Ventajas y Desventajas de las opciones**
 Agrupamos por rol.
