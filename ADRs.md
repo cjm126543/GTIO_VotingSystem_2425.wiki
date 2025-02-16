@@ -166,11 +166,11 @@ Agrupamos por rol.
 - **Fecha:** 16/02/2025  
 - **Historia técnica:** [Issue #6](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/6)  
 
-## **Contexto y Planteamiento del Problema**  
+**Contexto y Planteamiento del Problema**  
 
 La arquitectura del programa debe estar bien definida desde el inicio para garantizar su escalabilidad, mantenibilidad y eficiencia. Se ha evaluado cómo estructurar la aplicación, qué principios de arquitectura seguir y cómo estos impactarán en el desarrollo y despliegue del sistema.  
 
-## **Factores en la Decisión**  
+**Factores en la Decisión**  
 Los principales factores que han influido en la elección de la arquitectura son:  
 
 - **Potencia y versatilidad:** La arquitectura debe ser capaz de soportar futuras ampliaciones sin comprometer el rendimiento.  
@@ -178,7 +178,7 @@ Los principales factores que han influido en la elección de la arquitectura son
 - **Escalabilidad y despliegue en contenedores:** La capacidad de trasladar el sistema a tecnologías como Docker es clave.  
 - **Simplicidad y mantenibilidad:** Se prioriza una estructura que favorezca la claridad del código y facilite su mantenimiento.  
 
-## **Opciones Consideradas**  
+**Opciones Consideradas**  
 Se han evaluado tres opciones principales:  
 
 1. **Arquitectura _Single Page App (SPA)_**  
@@ -190,27 +190,27 @@ Se han evaluado tres opciones principales:
 3. **Arquitectura basada en microservicios**  
    - Enfoque donde la aplicación se compone de pequeños servicios independientes que se comunican entre sí mediante APIs. Permite escalabilidad y despliegues independientes, pero añade complejidad en la gestión de la infraestructura.  
 
-## **Decisión**  
+**Decisión**  
 Se opta por una **arquitectura en tres capas**, definida de la siguiente manera:  
 
 ![Diagrama de arquitectura](https://github.com/cjm126543/GTIO_VotingSystem_2425/blob/test/Imagen1.png)  
 
 Sin embargo, si el sistema crece en complejidad o demanda, se evaluará la posibilidad de **separar la capa de Back-End en microservicios**, permitiendo mayor escalabilidad y flexibilidad en el desarrollo.  
 
-## **Consecuencias**  
-### **Positivas:**  
+**Consecuencias**  
+**Positivas:**  
 - Gran versatilidad y capacidad de adaptación a sistemas complejos.  
 - Facilita la separación de responsabilidades, promoviendo código limpio y modular.  
 - Mejora la mantenibilidad y la escalabilidad del sistema.  
 - Aumenta la seguridad al aislar cada capa.  
 - Permite una posible transición a **microservicios** si el crecimiento del sistema lo requiere.  
 
-### **Negativas:**  
+**Negativas:**  
 - Mayor complejidad inicial en comparación con una arquitectura más sencilla.  
 - Requiere experiencia para la correcta integración entre capas.  
 - Necesidad de validaciones constantes en la comunicación entre el Front-End y el Back-End.  
 
-## **Comparación de Opciones**  
+**Comparación de Opciones**  
 
 | **Opción** | **Ventajas** | **Desventajas** |  
 |------------|-------------|----------------|  
