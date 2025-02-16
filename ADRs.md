@@ -238,7 +238,7 @@ Se consideran dos opciones:
 
 **Decisión**
 
-La decisión tomada en primera instancia fue la de utilizar gitlab. Sin embargo, y tras revisar los requerimientos monetarios de dicho servicio, nos decantamos por github.
+La decisión tomada en primera instancia fue la de utilizar gitlab. Sin embargo, y tras revisar los requerimientos monetarios de dicho servicio, nos decantamos por github. Por otro lado, en materia de gestión general del proyecto, se hace uso de la propia arquitectura de github. Por otro lado, el equipo se comunicará a través de whatsapp y de Discord.
 
 **Consecuencias**
 - Positiva: Github es una herramienta ampliamente conocida y extendida. Es indiscutiblemente universal, fácil de adaptar a cualquier necesidad y todos los miembros del equipo tenían algo de experiencia previa. Además, algunas de sus utilidades como paneles Kanban o la wiki también pueden resultar de gran ayuda.
