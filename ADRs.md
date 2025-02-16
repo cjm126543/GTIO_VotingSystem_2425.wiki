@@ -133,6 +133,7 @@ Estos puestos se definieron de acuerdo a las necesidades del proyecto y a las ca
 **Decisión**
 
 Se detalla la estructura del equipo:
+
 ![](https://github.com/cjm126543/GTIO_VotingSystem_2425/blob/test/Diagrama%20sin%20t%C3%ADtulo.drawio.png)
 
 **Consecuencias**
