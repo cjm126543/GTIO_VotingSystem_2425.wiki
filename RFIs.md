@@ -32,18 +32,25 @@ se encuentra en la sección *Entrega*.
 ## Puntos clave
 
 ### Miembros y organización del equipo
+Los miembros del equipo son:
+* Carlos Jimeno
+* Íñigo Varela
+* Miguel Sagaseta de Ilúrdoz
+* Mayra Nogales
+* David Muñoz
 
+> El equipo se organizará de forma jerárquica, estableciendo roles y responsabilidades para cada uno de sus miembros. Para más información, puede referirse a la ADR correspondiente [ADR](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 ### Herramientas de gestión del proyecto
-
+> A la hora de gestionar el proyecto, haremos uso principalmente de la infraestructura y de las herramientas que nos concede github. También, en materia de comunicación, de Whatsapp o de Discord. Para más información, puede referirse a la ADR correspondiente [ADR](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 ### Herramientas de gestión de la configuración del proyecto
-
+> La configuración del proyecto será a través de github. Haremos uso de sus herramientas de control de versiones, creación de ramas, trabajo multidispositivo, gestión de flujo y paneles kamban, entre otros. Para más información, puede referirse a la ADR correspondiente [ADR](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 ### Despliegue del sistema en un entorno local
 
 
 ### Arquitectura del programa y sistema
-
+> Se ha decidido que la arquitectura del sistema será de tres capas. Front-Back-BBDD. Esta estructura nos resulta conveniente por sernos conocida. Además, se trata de una arquitectura versátil en extremo, que nos facilita separar los distintos procesos, la lógica, etc. Para más información, puede referirse a la ADR correspondiente [ADR](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 ## Consideraciones
