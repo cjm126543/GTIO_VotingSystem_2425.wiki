@@ -52,5 +52,3 @@ Los miembros del equipo son:
 
 ### Arquitectura del programa y sistema
 > Se ha decidido que la arquitectura del sistema será de tres capas. Front-Back-BBDD. Esta estructura nos resulta conveniente por sernos conocida. Además, se trata de una arquitectura versátil en extremo, que nos facilita separar los distintos procesos, la lógica, etc. Para más información, puede referirse a la ADR correspondiente [ADR4](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
-
-## Consideraciones
