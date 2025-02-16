@@ -157,54 +157,68 @@ Agrupamos por rol.
 - Desarrolladores:
 > Habiendo ocupado el resto de puestos, David y Mayra se quedan con el puesto de desarrollador. Ellos mismos estuvieron de acuerdo en ocupar este rol de manera conjunta, tanto por preferirlo con respecto al resto como por el hecho de que ambos ya trabajan actualmente juntos, y su tándem particular puede dar fruto.
 
-
-
-
 ***
-## ADR004_20250216_ArquitecturaDelPrograma
-**Composición del equipo**
-- Estado: Aprobado
-- Responsables: Íñigo Varela
-- Fecha: 16/02/2025
-- Historia técnica: [Issue #6](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/6)
+## ADR004_20250216_ArquitecturaAplicación
 
-**Contexto y Planteamiento del Problema**
+**Arquitectura de la aplicación**  
+- **Estado:** Aprobado  
+- **Responsables:** Íñigo Varela  
+- **Fecha:** 16/02/2025  
+- **Historia técnica:** [Issue #6](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/6)  
 
-Responde a la pregunta:
-¿Cómo se plantea la arquitectura del programa? 
+## **Contexto y Planteamiento del Problema**  
 
-Decidimos, de manera preliminar, de qué manera vamos a organizar la arquitectura del programa. Qué filosofías de arquitectura software se van a seguir y de qué manera funcionarán estos.
+La arquitectura del programa debe estar bien definida desde el inicio para garantizar su escalabilidad, mantenibilidad y eficiencia. Se ha evaluado cómo estructurar la aplicación, qué principios de arquitectura seguir y cómo estos impactarán en el desarrollo y despliegue del sistema.  
 
-**Factores en la Decisión**
-- Potencia de la arquitectura
-- Conocimiento previo de alguna estructura arquitectónica
-- Capacidad de escalado y de traslado a tecnologías tipo dokcer
-- Sencillez y limpieza
+## **Factores en la Decisión**  
+Los principales factores que han influido en la elección de la arquitectura son:  
 
-**Opciones Consideradas**
-Se consideran dos opciones:
-- Arquitectura _Single page app_: Arquitectura sencilla basada en tener todo el el mismo sitio.
-- Arquitectura en tres capas Front-Back-BBDD: Arquitectura más estándar y típica de programas grandes y complejos.
+- **Potencia y versatilidad:** La arquitectura debe ser capaz de soportar futuras ampliaciones sin comprometer el rendimiento.  
+- **Experiencia del equipo:** Se ha considerado el conocimiento previo en arquitecturas similares.  
+- **Escalabilidad y despliegue en contenedores:** La capacidad de trasladar el sistema a tecnologías como Docker es clave.  
+- **Simplicidad y mantenibilidad:** Se prioriza una estructura que favorezca la claridad del código y facilite su mantenimiento.  
 
+## **Opciones Consideradas**  
+Se han evaluado tres opciones principales:  
 
-**Decisión**
+1. **Arquitectura _Single Page App (SPA)_**  
+   - Modelo donde la aplicación carga una única página HTML y gestiona la navegación mediante JavaScript, actualizando dinámicamente el contenido sin recargar la página. Se basa en frameworks como **React, Angular o Vue**, y suele comunicarse con un backend a través de una **API REST o GraphQL**.  
 
-Se decide hacer uso de una arquitectura en tres capas. Se define de esta forma:
+2. **Arquitectura en tres capas (Front-End, Back-End y Base de Datos)**  
+   - Modelo estándar para sistemas complejos, con separación clara entre la interfaz de usuario, la lógica de negocio y el almacenamiento de datos.  
 
-![](https://github.com/cjm126543/GTIO_VotingSystem_2425/blob/test/Imagen1.png)
+3. **Arquitectura basada en microservicios**  
+   - Enfoque donde la aplicación se compone de pequeños servicios independientes que se comunican entre sí mediante APIs. Permite escalabilidad y despliegues independientes, pero añade complejidad en la gestión de la infraestructura.  
 
-**Consecuencias**
-- Positiva: Una arquitectura en tres capas es tremendamente versátil. Prácticamente cualquier sistema complejo puede traducirse a este tipo de arquitectura. Además, facilita la división del código y de las tareas, promoviendo el código limpio, facilitando su mantenimiento, haciendo sus tres partes separables e intercambiables y mejorando la seguridad estándar del sistema.
-- Negativa: De entrada, puede resultar una arquitectura compleja y difícil de mantener. Se requiere un alto conocimiento para conectar correctamente las tres partes. Se requiere de una constantes verificación de los datos, tanto en front como en back.
+## **Decisión**  
+Se opta por una **arquitectura en tres capas**, definida de la siguiente manera:  
 
-**Ventajas y Desventajas de las opciones**
+![Diagrama de arquitectura](https://github.com/cjm126543/GTIO_VotingSystem_2425/blob/test/Imagen1.png)  
 
-- _Single page app_:
-> Si bien se trata de un sistema muy simple, fácil de desplegar y sencillo de trasladar a docker, la necesidad de escalar el programa puede resultar un problema en una arquitectura de este estilo. La más mínima complejidad o cambio inherente en el sistema puede resultar fatal y obligarnos a realizar cambios drásticos en todo el proyecto.
-- Arquitectura en tres capas:
-> Por su parte, ya hemos detallado la complejidad inherente del sistema. Si bien esto es una desventaja evidente, confiamos en el conocimiento de nuestro equipo para ser capaz de desplegar el sistema en primer lugar y, si así lo requiere la situación, ser capaz de trasladarlo en su totalidad a otros entornos productivos.
+Sin embargo, si el sistema crece en complejidad o demanda, se evaluará la posibilidad de **separar la capa de Back-End en microservicios**, permitiendo mayor escalabilidad y flexibilidad en el desarrollo.  
 
+## **Consecuencias**  
+### **Positivas:**  
+- Gran versatilidad y capacidad de adaptación a sistemas complejos.  
+- Facilita la separación de responsabilidades, promoviendo código limpio y modular.  
+- Mejora la mantenibilidad y la escalabilidad del sistema.  
+- Aumenta la seguridad al aislar cada capa.  
+- Permite una posible transición a **microservicios** si el crecimiento del sistema lo requiere.  
 
+### **Negativas:**  
+- Mayor complejidad inicial en comparación con una arquitectura más sencilla.  
+- Requiere experiencia para la correcta integración entre capas.  
+- Necesidad de validaciones constantes en la comunicación entre el Front-End y el Back-End.  
+
+## **Comparación de Opciones**  
+
+| **Opción** | **Ventajas** | **Desventajas** |  
+|------------|-------------|----------------|  
+| **_Single Page App (SPA)_** | Sencilla de implementar y desplegar. Compatible con Docker. | A medida que el sistema crece, la carga en el cliente aumenta, lo que puede afectar el rendimiento y dificultar el mantenimiento. |  
+| **Arquitectura en tres capas** | Modular, escalable y segura. Permite una posible migración del Back-End a microservicios en el futuro. | Mayor complejidad inicial en su implementación. Requiere conocimientos avanzados para su correcta integración. |  
+| **Microservicios** | Alta escalabilidad, despliegue independiente de servicios, facilidad para adoptar nuevas tecnologías en cada módulo. | Mayor complejidad en infraestructura, mayor necesidad de orquestación y comunicación entre servicios. |  
+
+Dado el análisis, el equipo confía en su capacidad para gestionar la complejidad de la arquitectura en tres capas y adaptarla según sea necesario en entornos productivos.  
 
 
 ***
