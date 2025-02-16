@@ -105,7 +105,7 @@ Se ha optado por una organización jerárquica. Carlos Jimeno es el líder del e
 - Estado: Aprobado
 - Responsables: Todo el equipo
 - Fecha: 16/02/2025
-- Historia técnica: [Issue #2](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/1)
+- Historia técnica: [Issue #2](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/2)
 
 **Contexto y Planteamiento del Problema**
 
@@ -155,5 +155,54 @@ Agrupamos por rol.
 > Miguel se ofreció voluntario para ocupar este puesto. El resto del equipo encontró correcta esta posibilidad y no se debatió más allá.
 
 - Desarrolladores:
-> Habiendo ocupado el resto de puestos, David y Mayra se quedan con el puesto de desarrollador. Ellos mismos estuvieron de acuerdo en ocupar este rol de manera conjunta, tanto por preferirlo con respecto al resto como por el hecho de que ambos ya trabajan actualmente juntos, y su tándem particular puede dar fruto
+> Habiendo ocupado el resto de puestos, David y Mayra se quedan con el puesto de desarrollador. Ellos mismos estuvieron de acuerdo en ocupar este rol de manera conjunta, tanto por preferirlo con respecto al resto como por el hecho de que ambos ya trabajan actualmente juntos, y su tándem particular puede dar fruto.
+
+
+
+
+***
+## ADR004_20250216_ArquitecturaDelPrograma
+**Composición del equipo**
+- Estado: Aprobado
+- Responsables: Íñigo Varela
+- Fecha: 16/02/2025
+- Historia técnica: [Issue #6](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/2)
+
+**Contexto y Planteamiento del Problema**
+
+Responde a la pregunta:
+¿Cómo se plantea la arquitectura del programa? 
+
+Decidimos, de manera preliminar, de qué manera vamos a organizar la arquitectura del programa. Qué filosofías de arquitectura software se van a seguir y de qué manera funcionarán estos.
+
+**Factores en la Decisión**
+- Potencia de la arquitectura
+- Conocimiento previo de alguna estructura arquitectónica
+- Capacidad de escalado y de traslado a tecnologías tipo dokcer
+- Sencillez y limpieza
+
+**Opciones Consideradas**
+Se consideran dos opciones:
+- Arquitectura _Single page app_: Arquitectura sencilla basada en tener todo el el mismo sitio.
+- Arquitectura en tres capas Front-Back-BBDD: Arquitectura más estándar y típica de programas grandes y complejos.
+
+
+**Decisión**
+
+Se decide hacer uso de una arquitectura en tres capas. Se define de esta forma:
+
+![](https://github.com/cjm126543/GTIO_VotingSystem_2425/blob/test/Imagen1.png)
+
+**Consecuencias**
+- Positiva: Una arquitectura en tres capas es tremendamente versátil. Prácticamente cualquier sistema complejo puede traducirse a este tipo de arquitectura. Además, facilita la división del código y de las tareas, promoviendo el código limpio, facilitando su mantenimiento, haciendo sus tres partes separables e intercambiables y mejorando la seguridad estándar del sistema.
+-Negativa: De entrada, puede resultar una arquitectura compleja y difícil de mantener. Se requiere un alto conocimiento para conectar correctamente las tres partes. Se requiere de una constantes verificación de los datos, tanto en front como en back.
+
+**Ventajas y Desventajas de las opciones**
+Agrupamos por rol.
+- _Single page app_:
+> Si bien se trata de un sistema muy simple, fácil de desplegar y sencillo de trasladar a docker, la necesidad de escalar el programa puede resultar un problema en una arquitectura de este estilo. La más mínima complejidad o cambio inherente en el sistema puede resultar fatal y obligarnos a realizar cambios drásticos en todo el proyecto.
+- Arquitectura en tres capas:
+> Por su parte, ya hemos detallado la complejidad inherente del sistema. Si bien esto es una desventaja evidente, confiamos en el conocimiento de nuestro equipo para ser capaz de desplegar el sistema en primer lugar y, si así lo requiere la situación, ser capaz de trasladarlo en su totalidad a otros entornos productivos.
+
+
 
