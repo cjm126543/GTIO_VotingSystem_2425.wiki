@@ -166,7 +166,7 @@ Agrupamos por rol.
 - Estado: Aprobado
 - Responsables: Íñigo Varela
 - Fecha: 16/02/2025
-- Historia técnica: [Issue #6](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/2)
+- Historia técnica: [Issue #6](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/6)
 
 **Contexto y Planteamiento del Problema**
 
@@ -198,11 +198,59 @@ Se decide hacer uso de una arquitectura en tres capas. Se define de esta forma:
 - Negativa: De entrada, puede resultar una arquitectura compleja y difícil de mantener. Se requiere un alto conocimiento para conectar correctamente las tres partes. Se requiere de una constantes verificación de los datos, tanto en front como en back.
 
 **Ventajas y Desventajas de las opciones**
-Agrupamos por rol.
+
 - _Single page app_:
 > Si bien se trata de un sistema muy simple, fácil de desplegar y sencillo de trasladar a docker, la necesidad de escalar el programa puede resultar un problema en una arquitectura de este estilo. La más mínima complejidad o cambio inherente en el sistema puede resultar fatal y obligarnos a realizar cambios drásticos en todo el proyecto.
 - Arquitectura en tres capas:
 > Por su parte, ya hemos detallado la complejidad inherente del sistema. Si bien esto es una desventaja evidente, confiamos en el conocimiento de nuestro equipo para ser capaz de desplegar el sistema en primer lugar y, si así lo requiere la situación, ser capaz de trasladarlo en su totalidad a otros entornos productivos.
+
+
+
+
+***
+## ADR005_20250216_GestionDelProyectoYConfiguracion
+**Herramientas para la gestión del proyecto y la configuración**
+- Estado: Aprobado
+- Responsables: Todo el equipo
+- Fecha: 16/02/2025
+- Historia técnica: [Issue #3](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/3)
+- Historia técnica: [Issue #4](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/4)
+
+**Contexto y Planteamiento del Problema**
+
+Responde a las preguntas:
+¿Cuáles son las herramientas de gestión del proyecto?
+¿Cuáles son las herramientas de gestión de la configuración del proyecto?
+
+Decidimos las herramientas que vamos a utilizar a la hora de gestionar el proyecto y a la hora de gestionar la configuración del mismo.
+
+**Factores en la Decisión**
+- Funciones y utilidades
+- Conocimiento previo de las herramientas
+- Posibilidad de mantener desarrollo multirama
+- Otras cuestiones de interés: precio, accesibilidad, tener cuenta previamente, etc.
+
+**Opciones Consideradas**
+Se consideran dos opciones:
+- Gitlab
+- Github
+
+
+**Decisión**
+
+La decisión tomada en primera instancia fue la de utilizar gitlab. Sin embargo, y tras revisar los requerimientos monetarios de dicho servicio, nos decantamos por github.
+
+**Consecuencias**
+- Positiva: Github es una herramienta ampliamente conocida y extendida. Es indiscutiblemente universal, fácil de adaptar a cualquier necesidad y todos los miembros del equipo tenían algo de experiencia previa. Además, algunas de sus utilidades como paneles Kanban o la wiki también pueden resultar de gran ayuda.
+- Negativa: El equipo prefería gitlab por el conocimiento que el jefe del equipo tenía de él. Se debe ajustar la experiencia previa a esta nueva tecnología.
+
+**Ventajas y Desventajas de las opciones**
+
+- Gitlab:
+> Como ventaja, está el conocimiento del jefe del equipo. Confiamos en su criterio a la hora de decidir que era conveniente usar esta aplicación. Algunas de sus facilidades concretas, como las herramientas de integración y despliegue continuo podrían sernos útiles. Sin embargo, el precio que exige la herramienta para usarla incluso en nuestro caso de estudiantes, no resulta asumible.
+- Github:
+> Por su parte, github resulta atractiva por lo increíblemente expandida que está. Casi ningún informático en el mundo no conoce esta herramienta, y es bien conocida su efectividad a la hora de gestionar proyectos de cualquier tipo. También cuenta con herramientas concretas como los paneles kamban o la wiki, que nos facilitarán el proceso de gestión del proyecto en gran medida. Como desventaja, github no se enfoca tanto en el DevOps continuo, aunque para un proyecto como este, no lo consideramos un gran problema.
+
 
 
 
