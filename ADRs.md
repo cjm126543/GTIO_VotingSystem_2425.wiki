@@ -313,3 +313,42 @@ Con el fin de primar la agilidad de adquisición de competencias y presentar un 
 **Guías de instalación y ejecución paso a paso**
 - Nginx: https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/5
 - Web simple con angular: https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/9
+
+
+
+***
+
+## ADR007_20250304_EleccionYCreacionBBDD
+**Elección y creación de la base de datos**
+- Estado: Aprobado
+- Responsables: Miguel Sagaseta de Ilúrdoz
+- Fecha: 04/03/2025
+- Historia técnica: [Issue #54](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/54)
+
+**Contexto y Planteamiento del Problema**
+En este documento se detalla la elección del motor de base de datos, así como el diseño de la misma y su poblado.
+
+**Factores en la Decisión**
+
+- Conocimiento previo de los motores de BBDD
+- Facilidad para su traslado a Docker/Nube
+- Escalabilidad
+
+**Opciones Consideradas**
+
+- Fichero mySQL
+- SQLLite
+- Microsoft SQL Server
+
+**Decisión**
+
+Como motor de base de datos, optamos por la herramienta de Microsoft. Resulta natural teniendo en cuenta que previamente hemos escogido Visual Studio como IDE para realizar el proyecto. Además, se trata de una herramienta potente y de la que tenemos un alto conocimiento.
+
+En cuanto a la estructura de la base de datos, puede observarse esta en la siguiente imagen:
+![417137325-35ca4570-dcab-45f8-9b9a-e64b6bdd3bf3](https://github.com/user-attachments/assets/51355f73-f986-4367-91fa-6fe21944ce75)
+Esta estructura se ha escogido de esta forma para poder ser escalable y fácilmente manipulable, pudiendo añadir o quitar fácilmente tablas y crear nuevas relaciones.
+
+**Consecuencias**
+- Positiva: Contamos con un alto conocimiento del motor de base de datos. Esto nos facilita toda su gestión, actualización y posterior traslado a herramientas como Docker o un futuro servidor en la nube.
+- Negativa: Por su propio funcionamiento, requerimos de la existencia de un servidor de bases de datos en la máquina que contenga el motor. Esto puede complicar en cierta medida procesos futuros.
+
