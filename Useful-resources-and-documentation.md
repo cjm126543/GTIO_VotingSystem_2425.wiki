@@ -1,3 +1,4 @@
 # Didactic materials for tools, technologies and paradigms used in this project
 * [Learning Git Branching](https://learngitbranching.js.org/?locale=es_ES)
 * [Setting up an easy NGINX demo environment](https://docs.nginx.com/nginx/deployment-guides/setting-up-nginx-demo-environment/)
+* [Microsoft SQL Server Docker container for Linux Guide](https://learn.microsoft.com/en-ca/sql/linux/quickstart-install-connect-docker?view=sql-server-ver16&tabs=cli&pivots=cs1-bash) and [Microsoft SQL Server Docker image OFFICIAL](https://hub.docker.com/r/microsoft/mssql-server)
