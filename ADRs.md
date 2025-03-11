@@ -352,3 +352,30 @@ Esta estructura se ha escogido de esta forma para poder ser escalable y fácilme
 - Positiva: Contamos con un alto conocimiento del motor de base de datos. Esto nos facilita toda su gestión, actualización y posterior traslado a herramientas como Docker o un futuro servidor en la nube.
 - Negativa: Por su propio funcionamiento, requerimos de la existencia de un servidor de bases de datos en la máquina que contenga el motor. Esto puede complicar en cierta medida procesos futuros.
 
+
+***
+
+## ADR008_2020305_Modificacionkanban
+**Modificación de los estados de kanban**
+- Estado: Aprobado
+- Responsables: Mayra Milenka Nogales Montaño
+- Fecha: 05/03/2025
+
+**Contexto y Planteamiento del Problema**
+En este documento se detalla la decisión de añadir un nuevo estado para las tareas de kanban
+
+**Factores en la Decisión**
+
+- Facilidad de representar las dependencias en el ciclo de vida de las tareas
+
+**Opciones Consideradas**
+
+- Mantener los estados por los que pasa una tarea
+
+**Decisión**
+
+Añadir el estado "Bloqued" para representar aquellas tareas cuyo desarrollo esta parado hasta que no se resuelvan las dependencias con otras tareas
+
+**Consecuencias**
+- Positiva: Mejor interpretación del estado de una tarea
+- Negativa: Aumento del trabajo necesario para mantener el kanban actualizado
