@@ -409,3 +409,34 @@ En el backend, utilizar Swagger debido a su fácil integración y al conocimient
 - Positiva: Reducción del tiempo de espera por dependencias entre algunas tareas
 - Negativa: Aumento del trabajo para implementar las herramientas elegidas
 - Negativa: Hay miembros del equipo que no conocen las herramientas
+
+
+## ADR010_2020312_IssueReferencing
+**Uso de la práctica de Issue Referencing para mejorar la trazabilidad**
+- Estado: Aprobado
+- Responsables: Mayra Milenka Nogales Montaño
+- Fecha: 12/03/2025
+
+**Contexto y Planteamiento del Problema**
+Hacer un seguimiento preciso de un desarrollo específico puede resultar complicado si no se utilizan referencias a las tareas correspondientes. En caso de que una implementación genere errores, identificar cuándo se introdujo el problema y determinar el punto exacto para un rollback se vuelve difícil. Además, al crear una pull request, la falta de referencias puede hacer que se pierda el contexto del desarrollo, dificultando la revisión y comprensión de los cambios realizados.
+
+**Factores en la Decisión**
+
+- Trazabilidad del código
+- Agilizar el proceso de revisión de las pull request
+
+**Opciones Consideradas**
+
+- Uso de issue referencing
+- Uso de una estructura determinada en los commits
+- Uso de ramas descriptivas por feature o fix
+
+**Decisión**
+
+Se ha decidido utilizar Issue Referencing debido a su fácil integración en el desarrollo y la trazabilidad que proporciona, permitiendo un seguimiento claro de las tareas, manteniendo la armonía con el tablero Kanban.
+
+**Consecuencias**
+- Positiva: Mayor trazabilidad
+- Positiva: Agilidad en la revisión de las pull request
+- Negativa: Proceso de referenciar cada desarrollo con su tarea es tedioso
+- Negativa: La incorrecta implementación del referenciado puede dar peores resultados que la ausencia de referenciado
