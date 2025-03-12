@@ -380,7 +380,7 @@ Añadir el estado "Bloqued" para representar aquellas tareas cuyo desarrollo est
 - Positiva: Mejor interpretación del estado de una tarea
 - Negativa: Aumento del trabajo necesario para mantener el kanban actualizado
 
-## ADR008_2020312_UsoDeMocksComoBuenaPractica
+## ADR009_2020312_UsoDeMocksComoBuenaPractica
 **Uso de mocks como buena práctica para reducir las dependencias con otras tareas**
 - Estado: Aprobado
 - Responsables: Mayra Milenka Nogales Montaño
