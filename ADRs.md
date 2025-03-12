@@ -379,3 +379,33 @@ Añadir el estado "Bloqued" para representar aquellas tareas cuyo desarrollo est
 **Consecuencias**
 - Positiva: Mejor interpretación del estado de una tarea
 - Negativa: Aumento del trabajo necesario para mantener el kanban actualizado
+
+## ADR008_2020312_UsoDeMocksComoBuenaPractica
+**Uso de mocks como buena práctica para reducir las dependencias con otras tareas**
+- Estado: Aprobado
+- Responsables: Mayra Milenka Nogales Montaño
+- Fecha: 12/03/2025
+
+**Contexto y Planteamiento del Problema**
+Este documento explica la decisión de implementar el uso de Mocks para simular las conexiones entre servicios, específicamente en el Frontend, ya que el Backend, como buena práctica, utilizará herramientas como Swagger o Postman para simular las llamadas. El objetivo es optimizar el proceso de desarrollo del Frontend, minimizando la dependencia de servicios externos y permitiendo un avance más eficiente en el desarrollo de las funcionalidades.
+
+**Factores en la Decisión**
+
+- Optimización del tiempo perdido por las dependencias entre tareas
+- Conocimiento y dominio las técnicas propuestas
+
+**Opciones Consideradas**
+
+- Uso de Swagger en el Back
+- Uso de Postman en el Back
+- Uso de Mocks en el Front
+- Uso de JSON Server en el Front
+
+**Decisión**
+
+En el backend, utilizar Swagger debido a su fácil integración y al conocimiento que tienen los miembros del equipo. En el frontend, emplear Mocks por la familiaridad del equipo con esta herramienta.
+
+**Consecuencias**
+- Positiva: Reducción del tiempo de espera por dependencias entre algunas tareas
+- Negativa: Aumento del trabajo para implementar las herramientas elegidas
+- Negativa: Hay miembros del equipo que no conocen las herramientas
