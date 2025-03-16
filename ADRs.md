@@ -442,7 +442,7 @@ Se ha decidido utilizar Issue Referencing debido a su fácil integración en el 
 - Negativa: La incorrecta implementación del referenciado puede dar peores resultados que la ausencia de referenciado
 
 
-## ADR011_2020316_Microservicios
+## ADR011_2025316_Microservicios
 **Microservicios definidos en nuestra aplicación, funcionalidad y comunicación**
 - Estado: Aprobado
 - Responsables: Todos
@@ -474,3 +474,13 @@ En materia de comunicación, los microservicios hablan entre sí con la filosof�
 
 La arquitectura, tal y como se ha mencionado, mantiene la estructura fundamental de tres capas que ya se definió con anterioridad. Puede consultarse esto en la [ADR004_20250216_ArquitecturaAplicación](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
+
+## ADR012_2020316_Autenticación_Autorización
+**Sistemas de Autenticación y Autorización empleados**
+- JWT - Token
+- API Gateway - API Key
+
+**JWT - Token**
+Con este sistema, al realizar un login exitoso, en el backend se genera un token cifrado que contiene email, hora de login y rol del usuario. Este token que tiene una duración de 2 horas, se pasa al frontend que lo guarda y lo empleará para identificarse, pasándolo al backend mediante las url . Algunos endpoints necesitan ciertas "cualificaciones" que se obtienen del token pasado en la url de la petición.
+
+**API Gateway - API Key**
