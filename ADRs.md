@@ -449,7 +449,7 @@ Se ha decidido utilizar Issue Referencing debido a su fácil integración en el 
 - Fecha: 16/03/2025
 
 **Contexto y Planteamiento del Problema**
-A continuación se describen los distintos microservicios que hemos considerado para nuestro proyecto. Estos microservicios permiten definir el funcionamiento definido por el cliente de forma separada, escalable y flexible, facilitando su manipulación y movilidad a otros entornos en e futuro.
+A continuación se describen los distintos microservicios que hemos considerado para nuestro proyecto. Estos microservicios permiten definir el funcionamiento definido por el cliente de forma separada, escalable y flexible, facilitando su manipulación y movilidad a otros entornos en el futuro. En estos momentos nuestra aplicación cuenta con 3 microservicios (Frontend, Backend, BBDD) que en un futuro se podrán separar más.
 
 **Microservicios ofrecidos**
 - Frontal:
