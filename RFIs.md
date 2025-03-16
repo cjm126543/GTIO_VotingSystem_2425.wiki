@@ -101,7 +101,8 @@ Nuestra aplicación se fundamenta en una arquitectura de tres capas que se comun
 > A la hora de desplegar la aplicación en nuestros entornos, levantamos tres instancias separadas de docker, una para el front, otra para el back y una tercera para la base de datos. Una vez levantados los tres contenedores, se accede a la url ofrecida por el de front y se procede a probar la aplicación.
 
 ### Autenticación y autorización
-> Pendiente de redacción, hacer referencia al ADR correspondiente una vez se escriba.
+> Se emplean dos métodos de autenticación y autorización, token JWT y API key con API gateway dependiendo de si se está tratando con un usuario en el frontend o con un usuario a través de API respectivamente. Para más información puede referirse
+
 
 ### Escalabilidad y flexibilidad
 > Podemos considerar nuestra solución como una altamente escalable y moderadamente flexible. Escalable, en tanto a que la arquitectura de tres capas y la programación orientada a objetos permiten añadir o quitar funcionalidad con facilidad, no afectando apenas al resto del funcionamiento del aplicativo y permitiéndonos seguir expandiendo la aplicación con facilidad. Flexible, en tanto que la dockerización de nuestras capas y el carácter atómico de las mismas facilita en gran medida moverlas de un lugar a otro, desplegarlas en cualquier entorno y hacer su funcionamiento en general transparente para el sistema operativo, la máquina donde se ejecuta, etc.
