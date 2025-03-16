@@ -63,11 +63,11 @@ Los miembros del equipo son:
   - [Contexto](#contexto)
   - [Objetivo](#objetivo)
   - [Puntos clave](#puntos-clave)
-    - [Miembros y organización del equipo](#miembros-y-organización-del-equipo)
-    - [Herramientas de gestión del proyecto](#herramientas-de-gestión-del-proyecto)
-    - [Herramientas de gestión de la configuración del proyecto](#herramientas-de-gestión-de-la-configuración-del-proyecto)
-    - [Despliegue del sistema en un entorno local](#despliegue-del-sistema-en-un-entorno-local)
-    - [Arquitectura del programa y sistema](#arquitectura-del-programa-y-sistema)
+    - [Metodología y buenas prácicas](#metodología-y-buenas-prácicas)
+    - [Microservicios: funcionalidad, arquitectura y comunicación](#microservicios-funcionalidad-arquitectura-y-comunicaci%C3%B3n)
+    - [Despliegue y ejecución en un entorno local](#despliegue-y-ejecuci%C3%B3n-en-un-entorno-local)
+    - [Autenticación y autorización](#autenticación-y-autorización)
+    - [Escalabilidad y flexibilidad](#escalabilidad-y-flexibilidad)
 
 ## Contexto
 
@@ -104,4 +104,4 @@ Nuestra aplicación se fundamenta en una arquitectura de tres capas que se comun
 > Pendiente de redacción, hacer referencia al ADR correspondiente una vez se escriba.
 
 ### Escalabilidad y flexibilidad
-Podemos considerar nuestra solución como una altamente escalable y moderadamente flexible. Escalable, en tanto a que la arquitectura de tres capas y la programación orientada a objetos permiten añadir o quitar funcionalidad con facilidad, no afectando apenas al resto del funcionamiento del aplicativo y permitiéndonos seguir expandiendo la aplicación con facilidad. Flexible, en tanto que la dockerización de nuestras capas y el carácter atómico de las mismas facilita en gran medida moverlas de un lugar a otro, desplegarlas en cualquier entorno y hacer su funcionamiento en general transparente para el sistema operativo, la máquina donde se ejecuta, etc.
+> Podemos considerar nuestra solución como una altamente escalable y moderadamente flexible. Escalable, en tanto a que la arquitectura de tres capas y la programación orientada a objetos permiten añadir o quitar funcionalidad con facilidad, no afectando apenas al resto del funcionamiento del aplicativo y permitiéndonos seguir expandiendo la aplicación con facilidad. Flexible, en tanto que la dockerización de nuestras capas y el carácter atómico de las mismas facilita en gran medida moverlas de un lugar a otro, desplegarlas en cualquier entorno y hacer su funcionamiento en general transparente para el sistema operativo, la máquina donde se ejecuta, etc.
