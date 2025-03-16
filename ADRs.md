@@ -440,3 +440,37 @@ Se ha decidido utilizar Issue Referencing debido a su fácil integración en el 
 - Positiva: Agilidad en la revisión de las pull request
 - Negativa: Proceso de referenciar cada desarrollo con su tarea es tedioso
 - Negativa: La incorrecta implementación del referenciado puede dar peores resultados que la ausencia de referenciado
+
+
+## ADR011_2020316_Microservicios
+**Microservicios definidos en nuestra aplicación, funcionalidad y comunicación**
+- Estado: Aprobado
+- Responsables: Todos
+- Fecha: 16/03/2025
+
+**Contexto y Planteamiento del Problema**
+A continuación se describen los distintos microservicios que hemos considerado para nuestro proyecto. Estos microservicios permiten definir el funcionamiento definido por el cliente de forma separada, escalable y flexible, facilitando su manipulación y movilidad a otros entornos en e futuro.
+
+**Microservicios ofrecidos**
+- Frontal:
+> - Servicio de registro
+> - Servicio de login
+> - Servicio de votos
+> - Servicio de autenticación
+
+- Backend:
+> - Servicio de registro
+> - Servicio de login
+> - Servicio de datos de artistas (devolución de datos al frontal)
+> - Servicio de votos (votar y obtener información de votos emitidos)
+> - Servicio de información de votos (disponible para administradores)
+> - Servicio de borrado de votos (disponible para administradores)
+
+- Base de datos:
+> - Servicio de datos
+
+**Comunicación de microservicios y arquitectura**
+En materia de comunicación, los microservicios hablan entre sí con la filosofía de las tres capas. El back ofrece endpoints con nombres específicos, que el front introducirá en la url con la información necesaria para funcionar. Por su parte, el back habla con la base de datos para obtener la información pertinente y cotejar lo necesario.
+
+La arquitectura, tal y como se ha mencionado, mantiene la estructura fundamental de tres capas que ya se definió con anterioridad. Puede consultarse esto en la [ADR004_20250216_ArquitecturaAplicación](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
+
