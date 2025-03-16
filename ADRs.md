@@ -380,7 +380,7 @@ Añadir el estado "Bloqued" para representar aquellas tareas cuyo desarrollo est
 - Positiva: Mejor interpretación del estado de una tarea
 - Negativa: Aumento del trabajo necesario para mantener el kanban actualizado
 
-## ADR009_2020312_UsoDeMocksComoBuenaPractica
+## ADR009_20250312_UsoDeMocksComoBuenaPractica
 **Uso de mocks como buena práctica para reducir las dependencias con otras tareas**
 - Estado: Aprobado
 - Responsables: Mayra Milenka Nogales Montaño
@@ -411,7 +411,7 @@ En el backend, utilizar Swagger debido a su fácil integración y al conocimient
 - Negativa: Hay miembros del equipo que no conocen las herramientas
 
 
-## ADR010_2020312_IssueReferencing
+## ADR010_20250312_IssueReferencing
 **Uso de la práctica de Issue Referencing para mejorar la trazabilidad**
 - Estado: Aprobado
 - Responsables: Mayra Milenka Nogales Montaño
@@ -475,12 +475,12 @@ En materia de comunicación, los microservicios hablan entre sí con la filosof�
 La arquitectura, tal y como se ha mencionado, mantiene la estructura fundamental de tres capas que ya se definió con anterioridad. Puede consultarse esto en la [ADR004_20250216_ArquitecturaAplicación](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 
-## ADR012_2020316_Autenticación_Autorización
+## ADR012_2025316_Autenticación_Autorización
 **Sistemas de Autenticación y Autorización empleados**
 - JWT - Token
 - API Gateway - API Key
 
 **JWT - Token**
-Con este sistema, al realizar un login exitoso, en el backend se genera un token cifrado que contiene email, hora de login y rol del usuario. Este token que tiene una duración de 2 horas, se pasa al frontend que lo guarda y lo empleará para identificarse, pasándolo al backend mediante las url . Algunos endpoints necesitan ciertas "cualificaciones" que se obtienen del token pasado en la url de la petición.
+> Con este sistema, al realizar un login exitoso, en el backend se genera un token cifrado que contiene email, hora de login y rol del usuario. Este token que tiene una duración de 2 horas, se pasa al frontend que lo guarda y lo empleará para identificarse, pasándolo al backend mediante las url . Algunos endpoints necesitan ciertas "cualificaciones" que se obtienen del token pasado en la url de la petición.
 
 **API Gateway - API Key**
