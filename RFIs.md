@@ -102,7 +102,7 @@ Nuestra aplicación se fundamenta en una arquitectura de tres capas que se comun
 
 ### Autenticación y autorización
 > Se emplean dos métodos de autenticación y autorización, token JWT y API key con API gateway dependiendo de si se está tratando con un usuario en el frontend o con un usuario a través de API respectivamente. Para más información puede referirse
-
+[ADR012_20250316_AutorizacionAutenticacion](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs#adr012_20250316_autenticaci%C3%B3n_autorizaci%C3%B3n)
 
 ### Escalabilidad y flexibilidad
 > Podemos considerar nuestra solución como una altamente escalable y moderadamente flexible. Escalable, en tanto a que la arquitectura de tres capas y la programación orientada a objetos permiten añadir o quitar funcionalidad con facilidad, no afectando apenas al resto del funcionamiento del aplicativo y permitiéndonos seguir expandiendo la aplicación con facilidad. Flexible, en tanto que la dockerización de nuestras capas y el carácter atómico de las mismas facilita en gran medida moverlas de un lugar a otro, desplegarlas en cualquier entorno y hacer su funcionamiento en general transparente para el sistema operativo, la máquina donde se ejecuta, etc.
