@@ -355,7 +355,7 @@ Esta estructura se ha escogido de esta forma para poder ser escalable y fácilme
 
 ***
 
-## ADR008_2020305_Modificacionkanban
+## ADR008_20250305_Modificacionkanban
 **Modificación de los estados de kanban**
 - Estado: Aprobado
 - Responsables: Mayra Milenka Nogales Montaño
@@ -442,7 +442,7 @@ Se ha decidido utilizar Issue Referencing debido a su fácil integración en el 
 - Negativa: La incorrecta implementación del referenciado puede dar peores resultados que la ausencia de referenciado
 
 
-## ADR011_2025316_Microservicios
+## ADR011_20250316_Microservicios
 **Microservicios definidos en nuestra aplicación, funcionalidad y comunicación**
 - Estado: Aprobado
 - Responsables: Todos
@@ -475,7 +475,7 @@ En materia de comunicación, los microservicios hablan entre sí con la filosof�
 La arquitectura, tal y como se ha mencionado, mantiene la estructura fundamental de tres capas que ya se definió con anterioridad. Puede consultarse esto en la [ADR004_20250216_ArquitecturaAplicación](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 
-## ADR012_2025316_Autenticación_Autorización
+## ADR012_20250316_Autenticación_Autorización
 **Sistemas de Autenticación y Autorización empleados**
 - JWT - Token
 - API Gateway - API Key
