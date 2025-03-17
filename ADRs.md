@@ -374,7 +374,7 @@ En este documento se detalla la decisión de añadir un nuevo estado para las ta
 
 **Decisión**
 
-Añadir el estado "Bloqued" para representar aquellas tareas cuyo desarrollo esta parado hasta que no se resuelvan las dependencias con otras tareas
+Añadir el estado "Blocked" para representar aquellas tareas cuyo desarrollo esta parado hasta que no se resuelvan las dependencias con otras tareas
 
 **Consecuencias**
 - Positiva: Mejor interpretación del estado de una tarea
