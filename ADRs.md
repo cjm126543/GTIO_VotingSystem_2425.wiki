@@ -380,6 +380,9 @@ Añadir el estado "Blocked" para representar aquellas tareas cuyo desarrollo est
 - Positiva: Mejor interpretación del estado de una tarea
 - Negativa: Aumento del trabajo necesario para mantener el kanban actualizado
 
+
+
+***
 ## ADR009_20250312_UsoDeMocksComoBuenaPractica
 **Uso de mocks como buena práctica para reducir las dependencias con otras tareas**
 - Estado: Aprobado
@@ -411,6 +414,8 @@ En el backend, utilizar Swagger debido a su fácil integración y al conocimient
 - Negativa: Hay miembros del equipo que no conocen las herramientas
 
 
+
+***
 ## ADR010_20250312_IssueReferencing
 **Uso de la práctica de Issue Referencing para mejorar la trazabilidad**
 - Estado: Aprobado
@@ -442,6 +447,8 @@ Se ha decidido utilizar Issue Referencing debido a su fácil integración en el 
 - Negativa: La incorrecta implementación del referenciado puede dar peores resultados que la ausencia de referenciado
 
 
+
+***
 ## ADR011_20250316_Microservicios
 **Microservicios definidos en nuestra aplicación, funcionalidad y comunicación**
 - Estado: Aprobado
@@ -475,7 +482,11 @@ En materia de comunicación, los microservicios hablan entre sí con la filosof�
 La arquitectura, tal y como se ha mencionado, mantiene la estructura fundamental de tres capas que ya se definió con anterioridad. Puede consultarse esto en la [ADR004_20250216_ArquitecturaAplicación](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
 
 
+
+***
 ## ADR012_20250316_Autenticación_Autorización
+- Estado: Aprobado
+- Responsables: David Muñoz Lahoz y Carlos Jimeno Miguel
 **Sistemas de Autenticación y Autorización empleados**
 - JWT - Token
 - API Gateway - API Key
@@ -484,3 +495,71 @@ La arquitectura, tal y como se ha mencionado, mantiene la estructura fundamental
 > Con este sistema, al realizar un login exitoso, en el backend se genera un token cifrado que contiene email, hora de login y rol del usuario. Este token que tiene una duración de 2 horas, se pasa al frontend que lo guarda y lo empleará para identificarse, pasándolo al backend mediante las url . Algunos endpoints necesitan ciertas "cualificaciones" que se obtienen del token pasado en la url de la petición.
 
 **API Gateway - API Key**
+> Se ha implementado esta puerta de enlace para peticiones externas al frotnend, con el fin de no exponer de manera pública nuestra API y protegerla ante ataques por descubrimiento. Por ahora, existe un consumidor único "postman" cuya API-KEY se ha generado en su instanciación. Todas las peticiones por esta herramienta deben contener esta clave en la cabecera "apikey", sino las conexiones se descartarán como no autorizadas. Cualquier intento de comunicación (exitoso o fallido) se recogen en un fichero de log llamado "kong_file.log" dentro del contenedor donde se ejecuta kong.
+
+
+
+***
+## ADR013_20250317_ModificacionRamas
+**Modificación de las ramas activas del proyecto**
+- Estado: Aprobado
+- Responsables: Carlos Jimeno Miguel
+- Fecha: 17/03/2025
+
+**Contexto y Planteamiento del Problema**
+Se detalla la resolución del gitflow establecido al comienzo del proyecto y su modificación
+
+**Factores en la Decisión**
+
+- Desuso de una de las ramas y adaptación de un nuevo flujo de trabajo
+
+**Opciones Consideradas**
+
+- Reorganizar el trabajo en las ramas establecidas en el comienzo.
+- Eliminar la rama no utilizada y continuar con el flujo de trabajo ya instaurado en el equipo.
+
+**Decisión**
+
+Eliminar la rama "certification" al no usarse en el flujo de trabajo del equipo. Todo el desarrollo pasa a "develop", una vez comprobado, se migra a "test" y con el entorno de pruebas correcto y funcionando se migra a "productive"
+
+**Consecuencias**
+- Positiva: Continuidad en el flujo de trabajo ya adoptado por el equipo.
+- Negativa: Se omite una fase de comprobación las planteadas al principio.
+
+
+
+***
+## ADR014_20250317_Contenedores
+**Contenedores docker del sistema**
+- Estado: Aprobado
+- Responsables: Carlos Jimeno Miguel
+- Fecha: 17/03/2025
+
+**Contexto y Planteamiento del Problema**
+El sistema preparado en local debe poder ejecutarse en diferentes sistemas y entornos donde las dependencias y recursos pueden no existir o entrar en conflicto. Los contenedores de tipo "Docker" nos permiten resolver el problema de ejecutar nuestra solución en un entorno heterogéneo.
+
+**Distribución de los recursos**
+Se ha decidido crear 3 contenedores principales
+- Base de datos
+>- Contenedor donde se ejecutara el motor de base de datos Microsoft SQL Server 2019
+>- Generado manualmente para ejecutar los scripts de inicialización de contenido y las conexiones pertinentes.
+- Backend
+>- Contenedor donde se alojará la API que esperará peticiones de los usuarios y aplicaciones necesiten servirse de nuestra solución.
+>- El proyecto .NET genera automáticamente un fichero de generación de la imagen del proyecto.
+>- Se ha generado manualmente un fichero .yaml para poder crear el contenedor con las conexiones necesarias a escuchar para los servicios de base de datos y front.
+- Frontend
+>- Contenedor donde se alojara todo el sistema web consultable por el usuario final.
+>- Se ha generado manualmente los ficheros de construcción de la imagen con las dependencias usadas en el entorno local y el fichero de construcción del contenedor para abrir los puertos donde escuchar las conexiones de los diferentes navegadores.
+ 
+**Otros aspectos**
+También existe un contenedor donde se alojará el API Gateway provisto por Kong. Este servirá para filtrar y comunicar las peticiones de otras entidades que no sea nuestro frontend hacía nuestra API, con el fin de protegerse ante ataques iniciales de descubrimiento de recursos.
+
+**Distribución de los contenedores**
+![421505726-9e40ace2-2b19-4c14-98a9-5b6b5eb9cd61](https://github.com/user-attachments/assets/3dd685cf-a62e-4c8e-bfb7-a9eaa193b511)
+Más información sobre el esquema de red en la tarea [#63](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/63)
+
+**Ejecución de los servidores y puesta en marcha de los servicios**
+1. Ejecutar el script kong_steps.sh para inicializar la api gateway
+2. Levantar la base de datos ejecutando en su carpeta `docker compose up -d`
+3. Levantar el backend ejecutando en su carpeta `docker compose up -d`
+4. Levantar el frontend ejecutando en su carpeta `docker compose up -d`
