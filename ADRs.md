@@ -559,7 +559,7 @@ También existe un contenedor donde se alojará el API Gateway provisto por Kong
 Más información sobre el esquema de red en la tarea [#63](https://github.com/cjm126543/GTIO_VotingSystem_2425/issues/63)
 
 **Ejecución de los servidores y puesta en marcha de los servicios**
-1. Ejecutar el script kong_steps.sh para inicializar la api gateway
-2. Levantar la base de datos ejecutando en su carpeta `docker compose up -d`
-3. Levantar el backend ejecutando en su carpeta `docker compose up -d`
-4. Levantar el frontend ejecutando en su carpeta `docker compose up -d`
+1. Levantar la base de datos ejecutando en su carpeta `docker compose up -d`
+2. Levantar el backend ejecutando en su carpeta `docker compose up -d`
+3. Levantar el frontend ejecutando en su carpeta `docker compose up -d`
+4. Ejecutar el script kong_steps.sh para inicializar la api gateway
