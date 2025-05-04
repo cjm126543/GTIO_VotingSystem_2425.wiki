@@ -651,3 +651,47 @@ El proceso seguido ha sido el siguiente:
 5. Abrir el puerto `4200` en el Security Group por defecto.
 6. Verificar el correcto estado del servicio y probar con `curl http://{DNS-Load-Balancer}/alive`.
 
+***
+## ADR016_20250504_Configurar_RDS
+**Configuración de base de datos RDS en AWS**  
+- Estado: Aprobado  
+- Responsables: Mayra Nogales  
+- Fecha: 04/05/2025  
+
+**Contexto y Planteamiento del Problema**  
+Es necesario disponer de una base de datos gestionada en AWS para gestionar votos, logins y altas de usuarios concurrentes del sistema, reduciendo la complejidad de mantenimiento y garantizando alta disponibilidad.
+
+**Detalles de la configuración**
+- Contraseña de acceso: `admin123`
+- Punto de enlace: `database-1.c8bswpgmr2fp.us-east-1.rds.amazonaws.com`
+- Tipo de instancia: `db.t3.small` (ideal para cargas ligeras, como las de este sistema)
+- Edición: **Express Edition** (necesaria para utilizar instancias pequeñas como `t3.small`)
+- Puerto utilizado: `1433`
+- Configuración de credenciales: **Autogeneradas** para controlar el gasto
+- Proxy RDS:  
+  - **No habilitado inicialmente** debido al alto consumo de recursos.
+  - Se recomienda considerar su activación en producción para mejorar escalabilidad, resiliencia y seguridad.
+- Entidad de certificación (CA):  
+  - **No habilitada inicialmente** para ahorrar recursos.
+  - Se valora su incorporación en fases futuras para cifrar comunicaciones y proteger contra ataques Man-in-the-Middle.
+
+**Notas de configuración**
+- **Conexión inicial**:  
+  - Se crea la base de datos **sin asociarla a una instancia EC2** directamente.
+  - Posteriormente será necesario configurar la conexión manualmente con el backend.
+  - Alternativamente, se puede habilitar el acceso mediante grupos de seguridad para pruebas rápidas.
+
+- **Configuraciones adicionales**:
+  - Desactivar la opción de **"Monitorización mejorada"** para reducir costes.
+  - Mantener las **opciones por defecto** salvo las indicadas.
+
+**Configuración de Grupos de Seguridad**
+- Modificar las reglas de entrada del grupo de seguridad asociado a las instancias EC2.
+- Acciones:
+  1. Ir a **EC2 > Grupos de Seguridad**.
+  2. Seleccionar el grupo de seguridad **default** (o el usado).
+  3. Editar **reglas de entrada** para permitir el tráfico hacia el puerto `1433` (protocolo TCP) desde las IPs o grupos que necesiten acceder.
+
+
+
+
