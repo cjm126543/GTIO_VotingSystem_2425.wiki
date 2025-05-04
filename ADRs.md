@@ -693,5 +693,56 @@ Es necesario disponer de una base de datos gestionada en AWS para gestionar voto
   3. Editar **reglas de entrada** para permitir el tráfico hacia el puerto `1433` (protocolo TCP) desde las IPs o grupos que necesiten acceder.
 
 
+## ADR017_20250504_Despliegue_Kong_API_Gateway_AWS
+Estado: Aprobado
+Responsables: Carlos Jimeno y David Muñoz
+Fecha: 04/05/2025
+Historia técnica: Issue #79
+
+**Contexto y Planteamiento del Problema**
+En la arquitectura del proyecto se requiere un API Gateway de Kong para centralizar el acceso a los servicios de backend y aplicar funciones de autenticación, autorización y registro de peticiones. 
+Se considera la inclusión de un API Gateway para mejorar la seguridad y el monitoreo del sistema; las alternativas consideradas se describirán más adelante.
+
+**Factores en la Decisión**
+Los factores clave en la decisión incluyen:
+- Recursos limitados: Se dispone de cuentas de estudiante en AWS con presupuesto limitado, por lo que se prioriza minimizar costos y uso de recursos.
+- Cambios poco frecuentes: No se espera modificar la configuración del API Gateway de manera frecuente, por lo que no es necesario contar con un entorno altamente dinámico.
+- Alta disponibilidad no crítica: En la etapa actual no se requiere tolerancia a fallos extrema. Un breve downtime del gateway se considera aceptable mientras no se despliegue una carga de producción masiva.
+- Simplicidad: Se busca mantener la infraestructura lo más sencilla posible, evitando complejidad adicional (clústeres, bases de datos replicadas, etc.) que incremente la carga de mantenimiento.
+
+**Opciones Consideradas**
+- Instancia EC2 única con Kong: Se implementa Kong en una única máquina virtual EC2. 
+  En la documentación oficial se indica que un solo nodo conectado a la base de datos funciona como un clúster de un único nodo, aplicando inmediatamente 
+  cualquier cambio de configuración. 
+  Opción es la más sencilla y económica, ya que utiliza el mínimo de recursos posibles.
+
+- Clúster de instancias EC2 con Kong: Se despliegan múltiples instancias EC2 con Kong. 
+  Un clúster de Kong permite escalar horizontalmente añadiendo más instancias para manejar mayor carga. 
+  Implica mayor complejidad operativa (por ejemplo, requiere un balanceador de carga frontal para distribuir el tráfico) y un coste superior.
+  
+**Decisión**
+Se decide desplegar Kong API Gateway en una única instancia EC2. Esta opción cumple con los requisitos del proyecto dada la cuenta limitada, simplifica la infraestructura y minimiza el costo operativo. 
+El uso de un solo nodo es adecuado porque no se anticipa la necesidad de escalar o reconfigurar el gateway con frecuencia, y la alta disponibilidad estricta no es un requisito importante en esta fase del proyecto. 
+
+**Consecuencias**
+Las consecuencias principales de esta decisión son:
+- Simplicidad: La arquitectura resultante es muy simple, reduciendo las tareas de administración al mínimo (solo una instancia que mantener).
+- Costo reducido: Al usar un único recurso EC2 (preferiblemente de bajo costo o dentro del nivel gratuito) se minimizan los gastos. 
+- Mantenimiento manual: Todas las tareas de mantenimiento (actualizaciones del sistema operativo, parches de Kong, copias de seguridad de la base de 
+  datos) deben realizarse manualmente en una sola máquina.
+- Escalabilidad limitada: El gateway no escalará automáticamente ante picos de demanda. Para aumentar la capacidad habría que actualizar la instancia 
+  manualmente o migrar a un clúster en el futuro.
+- Punto único de falla: Al no haber redundancia, la caída de la instancia EC2 dejaría el gateway indisponible hasta su restauración. En este momento se 
+  asume que dicho riesgo es tolerable dado el entorno de desarrollo/pruebas actual.
+
+**Ventajas y Desventajas de cada opción**
+- Instancia EC2 única con Kong:
+	- Ventajas: Configuración y despliegue sencillos; muy bajo costo operativo (una sola instancia pequeña); control total sobre el entorno de Kong.
+	- Desventajas: Punto único de falla; sin alta disponibilidad ni balanceo de carga automático; escalado manual; responsabilidad total de mantenimiento (actualizaciones, backups).
+- Clúster de Kong en EC2:
+	- Ventajas: Alta disponibilidad y tolerancia a fallos (si un nodo falla, otro puede tomar la carga); escalabilidad horizontal agregando 
+          instancias.
+	- Desventajas: Complejidad operativa mayor (requiere configurar y mantener múltiples instancias, base de datos compartida y un balanceador de 
+          carga); coste más elevado; sobrecarga administrativa adicional.
 
 
