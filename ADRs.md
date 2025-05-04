@@ -762,12 +762,12 @@ Las consecuencias principales de esta decisión son:
 - **Fecha**: 04/05/2025
 - **Historia técnica**: Issue #80
 
-** Contexto y Planteamiento del Problema**
+**Contexto y Planteamiento del Problema**
 
 Se requiere desplegar dos clústeres de contenedores, cada uno ejecutando un servicio basado en imágenes Docker, balanceados mediante sus respectivos Load Balancers. Además, es necesario disponer de una base de datos Microsoft SQL Server operando en RDS.  
 Este ADR tiene como objetivo evaluar y documentar los costes asociados a esta infraestructura en AWS, para facilitar la planificación presupuestaria.
 
-** Factores en la Decisión**
+**Factores en la Decisión**
 
 Los factores que afectan al coste de la infraestructura son:
 - **Tamaño de instancias** utilizadas tanto en los clústeres como en RDS.
@@ -776,7 +776,7 @@ Los factores que afectan al coste de la infraestructura son:
 - **Uso de recursos auxiliares** (balanceadores, almacenamiento, transferencias de datos).
 - **Tipo de clúster**: Se asume Amazon ECS con EC2 como backend (no Fargate) para un control más granular y optimizar costes.
 
-** Supuestos para la Estimación**
+**Supuestos para la Estimación**
 
 Para realizar esta estimación se asumen los siguientes parámetros:
 - **Clústeres ECS** con 2 instancias EC2 t3.small por clúster (4 instancias en total).
@@ -787,7 +787,7 @@ Para realizar esta estimación se asumen los siguientes parámetros:
 
 **Región**: `us-east-1 (N. Virginia)`.
 
- **Costes Estimados**
+**Costes Estimados**
 
 | Recurso                           | Unidad estimada            | Costo mensual aprox. | Costo trimestral | Costo anual |
 |------------------------------------|-----------------------------|----------------------|------------------|-------------|
@@ -799,14 +799,14 @@ Para realizar esta estimación se asumen los siguientes parámetros:
 
 > **Nota**: Los costes de tráfico (GB transferidos) no se han estimado aquí, pueden aumentar el coste final si hay mucho tráfico externo.
 
-** Decisión**
+**Decisión**
 
 Se acepta este modelo de infraestructura dado que:
 - Permite balanceo de carga y alta disponibilidad básica para los servicios.
 - Ofrece una base de datos gestionada, reduciendo tareas operativas críticas.
 - Aunque el coste no es trivial, es sostenible para proyectos serios de entorno de pruebas avanzadas o staging.
 
-** Consecuencias**
+**Consecuencias**
 
 - **Coste Moderado**: ~430 USD al mes puede ser considerable para cuentas personales o de estudiante, por lo que se requiere justificación de uso.
 - **Gestión simplificada**: AWS maneja backups automáticos en RDS, balanceadores, etc.
@@ -815,12 +815,12 @@ Se acepta este modelo de infraestructura dado que:
 
 **Ventajas y Desventajas de esta configuración**
 
-### Ventajas
+> Ventajas
 - Alta disponibilidad de los servicios desplegados.
 - Gestión automatizada de base de datos (actualizaciones, backups, failover automático en caso de Multi-AZ).
 - Escalabilidad futura si se requiere.
 
-### Desventajas
+> Desventajas
 - Costes mensuales relativamente altos para un entorno de pruebas o pequeño proyecto.
 - Dependencia directa de la correcta configuración de instancias EC2 y RDS para rendimiento aceptable.
 - Posible incremento de costes inesperado si el tráfico o almacenamiento aumentan.
