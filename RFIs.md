@@ -106,3 +106,61 @@ Nuestra aplicación se fundamenta en una arquitectura de tres capas que se comun
 
 ### Escalabilidad y flexibilidad
 > Podemos considerar nuestra solución como una altamente escalable y moderadamente flexible. Escalable, en tanto a que la arquitectura de tres capas y la programación orientada a objetos permiten añadir o quitar funcionalidad con facilidad, no afectando apenas al resto del funcionamiento del aplicativo y permitiéndonos seguir expandiendo la aplicación con facilidad. Flexible, en tanto que la dockerización de nuestras capas y el carácter atómico de las mismas facilita en gran medida moverlas de un lugar a otro, desplegarlas en cualquier entorno y hacer su funcionamiento en general transparente para el sistema operativo, la máquina donde se ejecuta, etc.
+
+
+
+***
+
+
+
+# RFI III
+- [RFI III. Proyecto Votación - Metodologías de Gestión](#rfi-iii-proyecto-votación---metodologías-de-gestión)
+  - [Contexto](#contexto)
+  - [Objetivo](#objetivo)
+  - [Puntos clave](#puntos-clave)
+    - [Herramientas y procesos de CI](#herramientas-y-procesos-de-CI)
+    - [Arquitectura y servicios AWS: Frontal](#arquitectura-y-servicios-AWS-Frontal)
+    - [Arquitectura y servicios AWS: Backend](#arquitectura-y-servicios-AWS-Backend)
+    - [Arquitectura y servicios AWS: BBDD](##arquitectura-y-servicios-AWS-BBDD)
+    - [Costes](#costes)
+
+## Contexto
+
+En un mundo tecnológico en constante cambio, la empresa Bermejo inc. (en adelante el cliente) necesita conocer las bases de las empresas que optan a la venta (en adelante proveedor) a nivel de gestión y sus respectivas herramientas previa la compra de un proyecto de tipo votación para la nueva edición de Operación Triunfo.
+
+Se espera que un proyecto de esta envergadura esté al menos los siguientes diez años en producción por lo que una correcta organización del equipo encargado de su evolución y mantenimiento es vital para asegurarnos su continuidad en el tiempo.
+
+Se quiere también, aplicar las metodologías de gestión, desarrollo y operación llevadas a cabo por la empresa proveedora al resto de áreas tecnológicas de la empresa cliente.
+
+## Objetivo
+
+El Objetivo de este RFI consiste en conocer el estado del arte dentro de las posibles
+empresas proveedoras de un proyecto de tipo votación. La fecha límite
+se encuentra en la sección *Entrega*.
+
+## Puntos clave
+
+### Herramientas y procesos de CI
+> Pendiente de redactar por Varela. Para más información, puede referirse [ADR009_2020312_UsoDeMocksComoBuenaPractica](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
+
+### Arquitectura y servicios AWS: Frontal
+> A la hora de levantar nuestro microservicio de Frontal en AWS, hemos optado por una solución altamente modular, escalable y flexible. En primer lugar, levantamos un **cluster** que podrá levantar un cierto número de **servicios**. Estos, a su vez, contienen las **tareas**, donde se está ejecutando la imagen de nuestro Docker que previamente hemos subido a **ECR**. Por último, establecemos la existencia de un **balanceador** que decidirá a cuál de las distintas máquinas se debe dirigir el tráfico. Para más información, puede referirse a [ADR015_20250504_Despliegue_Servicios_AWS_Front](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
+
+> ¿Por qué es escalable y elástica esta solución? Es escalable y elástica porque el cluster puede **ajustar dinámicamente el número de servicios y tareas** según la demanda, permitiendo crecer o reducir la capacidad de manera automática. Además, al usar contenedores en ECS (vía ECR), se facilita una **gestión eficiente de los recursos** y el despliegue rápido de nuevas instancias.
+
+### Arquitectura y servicios AWS: Back
+> Pendiente de redactar por Varela. Para más información, puede referirse [ADR009_2020312_UsoDeMocksComoBuenaPractica](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
+
+### Arquitectura y servicios AWS: BBDD
+> Hemos levantado la base de datos de nuestro servicio en **RDS (Amazon Relational Database Service)**. Este es el sistema estándar de bases de datos que ofrecen los servicios de Amazon, y que destacan por su disponibilidad y escalabilidad. Además, es posible configurar **cualquier cliente de bases de datos**. En nuestro caso, y dado que empezamos a trabajar de esa forma, hemos establecido que nuestra base de datos sea una *Microsoft SQL Server**. Para más información, puede referirse a [ADR016_20250504_Configurar_RDS](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs).
+
+> ¿Por qué es escalable y elástica esta solución? Nuestra solución es escalable y flexible porque RDS permite **aumentar de forma sencilla y automática los recursos de la base de datos** (CPU, memoria y almacenamiento), soporta **autoscaling** de almacenamiento y facilita el escalado vertical sin tiempos de inactividad significativos. Además, ofrece **alta disponibilidad** mediante configuraciones Multi-AZ, backups automáticos, recuperación a un punto en el tiempo, compatibilidad con distintos motores como Microsoft SQL Server, y ajustes personalizados a través de grupos de parámetros, lo que permite adaptar el rendimiento y el comportamiento de la base de datos según las necesidades específicas del servicio.
+
+### Costes de la solución
+> En materia de costes, hemos de tener en cuenta los distintos elementos de nuestra arquitectura. A priori, contamos con los siguientes objetos a considerar:
+> > Dos clústeres, uno para back y otro para front. 
+> > Dos servicios, uno por cluster.
+> > Dos tareas, una por servicio, que contendrán las dos imágenes Docker que han sido previamente subidas a ECR.
+> > Dos balanceadores de carga, para balancear los distintos servicios que levantemos.
+> > Una base de datos Microsoft SQL Server levantada en un RDS.
+Para más información, puede referirse a [ADR018_20250504_Costes_Infraestructura_Clústeres_Servicios_RDS_AWS](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs).
