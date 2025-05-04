@@ -694,10 +694,10 @@ Es necesario disponer de una base de datos gestionada en AWS para gestionar voto
 
 
 ## ADR017_20250504_Despliegue_Kong_API_Gateway_AWS
-Estado: Aprobado
-Responsables: Carlos Jimeno y David Muñoz
-Fecha: 04/05/2025
-Historia técnica: Issue #79
+- Estado: Aprobado
+- Responsables: Carlos Jimeno y David Muñoz
+- Fecha: 04/05/2025
+- Historia técnica: Issue #79
 
 **Contexto y Planteamiento del Problema**
 En la arquitectura del proyecto se requiere un API Gateway de Kong para centralizar el acceso a los servicios de backend y aplicar funciones de autenticación, autorización y registro de peticiones. 
@@ -738,7 +738,8 @@ Las consecuencias principales de esta decisión son:
 **Ventajas y Desventajas de cada opción**
 - Instancia EC2 única con Kong:
 	- Ventajas: Configuración y despliegue sencillos; muy bajo costo operativo (una sola instancia pequeña); control total sobre el entorno de Kong.
-	- Desventajas: Punto único de falla; sin alta disponibilidad ni balanceo de carga automático; escalado manual; responsabilidad total de mantenimiento (actualizaciones, backups).
+	- Desventajas: Punto único de falla; sin alta disponibilidad ni balanceo de carga automático; escalado manual; responsabilidad total de 
+          mantenimiento (actualizaciones, backups).
 - Clúster de Kong en EC2:
 	- Ventajas: Alta disponibilidad y tolerancia a fallos (si un nodo falla, otro puede tomar la carga); escalabilidad horizontal agregando 
           instancias.
