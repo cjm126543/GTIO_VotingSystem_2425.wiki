@@ -565,7 +565,7 @@ Más información sobre el esquema de red en la tarea [#63](https://github.com/c
 4. Ejecutar el script kong_steps.sh para inicializar la api gateway
 
 ***
-## ADR015_20250504_Despliegue_Servicios_AWS
+## ADR015_20250504_Despliegue_Servicios_AWS_Front
 **Despliegue de servicios en AWS (FRONT)**
 - Estado: Aprobado
 - Responsables: Miguel Sagaseta de Ilúrdoz
