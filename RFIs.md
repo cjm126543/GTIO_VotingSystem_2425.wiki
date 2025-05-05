@@ -126,17 +126,17 @@ Nuestra aplicación se fundamenta en una arquitectura de tres capas que se comun
 
 ## Contexto
 
-En un mundo tecnológico en constante cambio, la empresa Bermejo inc. (en adelante el cliente) necesita conocer las bases de las empresas que optan a la venta (en adelante proveedor) a nivel de gestión y sus respectivas herramientas previa la compra de un proyecto de tipo votación para la nueva edición de Operación Triunfo.
+En un mundo tecnológico en constante cambio, la empresa Bermejo inc. (en adelante el cliente) necesita conocer la arquitectura de despliegue y de integración de un sistema de tipo votación para OT.
 
-Se espera que un proyecto de esta envergadura esté al menos los siguientes diez años en producción por lo que una correcta organización del equipo encargado de su evolución y mantenimiento es vital para asegurarnos su continuidad en el tiempo.
+Se espera que un proyecto de estas características incluya un sistema de integración continua (CI). De forma que los desarrolladores conozcan el resultado y la calidad de sus desarrollos sin necesidad de hacer un despliegue en un entorno de producción.
 
-Se quiere también, aplicar las metodologías de gestión, desarrollo y operación llevadas a cabo por la empresa proveedora al resto de áreas tecnológicas de la empresa cliente.
+Así el sistema deberá incluir un sistema de integración continua que asegure después de cada cambio el correcto funcionamiento del proyecto votación.
+
+Además, se espera conocer la arquitecura de despliegue en la nube de AWS. Queremos asegurarnos que el sistema funciona en la nube, así que se pedirá ver una demostración bastante avanzada del sistema funcionando en AWS. Puede que haya algún fallo y se permitirán ciertos errores, pero la mayoría de la solución debería funcionar.
 
 ## Objetivo
 
-El Objetivo de este RFI consiste en conocer el estado del arte dentro de las posibles
-empresas proveedoras de un proyecto de tipo votación. La fecha límite
-se encuentra en la sección *Entrega*.
+El Objetivo de este RFI consiste en conocer el estado del arte dentro de la integración continua y arquitectura y despliegue en AWS de las posibles empresas proveedoras de un proyecto de tipo votación. La fecha límite se encuentra en la sección Entrega.
 
 ## Puntos clave
 
