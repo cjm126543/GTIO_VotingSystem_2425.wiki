@@ -915,7 +915,7 @@ El proceso seguido ha sido el siguiente:
 
 ***
 ## ADR020_20250505_Herramienta_Y_Proceso_CI
-**Despliegue de servicios en AWS (BACK)**
+**Herramientas y proceso de CI**
 - Estado: Aprobado
 - Responsables: Iñigo Varela Martínez
 - Fecha: 05/05/2025
@@ -968,3 +968,6 @@ El proceso de CI definido ejecuta una serie de pasos secuenciales que abarcan va
 - Mejora de la calidad del código mediante revisión continua.
 - Reducción de errores en etapas de despliegue gracias a la generación anticipada de binarios validados.
 - Posibilidad de integrarse fácilmente con futuros flujos de CD (Continuous Deployment).
+
+**Herramientas empleadas en la Integración Continua (CI)**  
+- **GitHub Actions**: Plataforma de automatización de flujos de trabajo integrada con GitHub. Permite definir
