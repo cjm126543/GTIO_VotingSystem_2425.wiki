@@ -149,7 +149,10 @@ se encuentra en la sección *Entrega*.
 > ¿Por qué es escalable y elástica esta solución? Es escalable y elástica porque el cluster puede **ajustar dinámicamente el número de servicios y tareas** según la demanda, permitiendo crecer o reducir la capacidad de manera automática. Además, al usar contenedores en ECS (vía ECR), se facilita una **gestión eficiente de los recursos** y el despliegue rápido de nuevas instancias.
 
 ### Arquitectura y servicios AWS: Back
-> Pendiente de redactar por Varela. Para más información, puede referirse [ADR009_2020312_UsoDeMocksComoBuenaPractica](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs)
+> A la hora de levantar nuestro microservicio de Backend en AWS, hemos optado por una solución altamente modular, escalable y flexible. En primer lugar, desplegamos un clúster que permite lanzar múltiples servicios. Cada uno de estos servicios contiene tareas que ejecutan la imagen Docker de nuestro Backend, previamente subida a ECR. Finalmente, se configura un balanceador de carga que distribuye el tráfico entrante hacia las instancias disponibles según la demanda. Para más información, puede referirse a [ADR019_20250505_Despliegue_Servicios_AWS_Back](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs).
+
+> ¿Por qué es escalable y elástica esta solución?
+Es escalable y elástica porque el clúster puede ajustar dinámicamente el número de servicios y tareas en función de la carga de trabajo, permitiendo aumentar o reducir la capacidad automáticamente. Además, el uso de contenedores en ECS, gestionados desde ECR, garantiza una utilización eficiente de los recursos y un despliegue ágil de nuevas versiones del servicio.
 
 ### Arquitectura y servicios AWS: BBDD
 > Hemos levantado la base de datos de nuestro servicio en **RDS (Amazon Relational Database Service)**. Este es el sistema estándar de bases de datos que ofrecen los servicios de Amazon, y que destacan por su disponibilidad y escalabilidad. Además, es posible configurar **cualquier cliente de bases de datos**. En nuestro caso, y dado que empezamos a trabajar de esa forma, hemos establecido que nuestra base de datos sea una *Microsoft SQL Server**. Para más información, puede referirse a [ADR016_20250504_Configurar_RDS](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs).
