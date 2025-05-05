@@ -970,4 +970,4 @@ El proceso de CI definido ejecuta una serie de pasos secuenciales que abarcan va
 - Posibilidad de integrarse fácilmente con futuros flujos de CD (Continuous Deployment).
 
 **Herramientas empleadas en la Integración Continua (CI)**  
-- **GitHub Actions**: Plataforma de automatización de flujos de trabajo integrada con GitHub. Permite definir
+- **GitHub Actions**: Plataforma de automatización de flujos de trabajo integrada con GitHub. Esto nos permite concatenar una serie de pasos para garantizar la integración continua de nuestro proyecto.
