@@ -826,3 +826,89 @@ Se acepta este modelo de infraestructura dado que:
 - Posible incremento de costes inesperado si el tráfico o almacenamiento aumentan.
 
 
+***
+## ADR019_20250505_Despliegue_Servicios_AWS_Back
+**Despliegue de servicios en AWS (BACK)**
+- Estado: Aprobado
+- Responsables: Iñigo Varela Martínez
+- Fecha: 05/05/2025
+
+**Contexto y Planteamiento del Problema**  
+Se requería levantar varios servicios en AWS de forma orquestada, para facilitar la gestión, escalabilidad y resiliencia del sistema. Partiendo de una guía inicial, se adaptó el procedimiento a necesidades concretas de nomenclatura, puertos de acceso y tamaños de instancia para un correcto funcionamiento en el entorno de trabajo.
+
+**Distribución de los recursos**  
+El proceso seguido ha sido el siguiente:
+
+- **Cluster de ECS**
+  - Se creó un *Cluster* en el servicio **Elastic Container Service (ECS)**.
+  - Se seleccionó el tipo de lanzamiento basado en **instancias EC2**.
+  - Las instancias EC2 se configuraron con:
+    - **Sistema operativo**: Amazon Linux 2023
+    - **Tipo de instancia**: `t3.large` (en vez de `t3.micro` para disponer de más recursos)
+    - **Capacidad**: mínimo 1, máximo 1 instancia
+    - **Clave SSH**: `vockey`
+    - **Almacenamiento raíz**: 30GB
+    - **Red y subredes**: VPC por defecto y todas las subredes disponibles
+    - **Grupo de Seguridad**: por defecto
+    - **Asignación IP pública**: automática
+
+- **Definición de Tarea (Task Definition)**
+  - Se creó una definición de tarea en ECS:
+    - **Nombre**: `back`
+    - **Tipo**: EC2
+    - **Sistema operativo/arquitectura**: Linux/X86_64
+    - **Network mode**: `awsvpc`
+    - **Recursos asignados a la tarea**: 0.85 vCPU, 0.85GB RAM
+    - **Rol de ejecución y tarea**: `LabRole`
+  - **Contenedor**
+    - **Nombre**: `back`
+    - **Imagen**: cargada en el servicio ECR (propia del proyecto)
+    - **Puerto expuesto**: `4200`
+    - **Protocolo**: TCP
+    - **Container Essential**: Sí
+    - **Logs**: enviados a CloudWatch
+
+- **Balanceador de Carga**
+  - Se creó un **Application Load Balancer**:
+    - **Nombre**: `back-load-balancer`
+    - **Tipo de acceso**: Internet-facing
+    - **Tipo de IP**: IPv4
+    - **VPC**: por defecto
+    - **Subnets**: todas las disponibles
+    - **Grupo de Seguridad**: por defecto
+  - **Target Group**
+    - **Nombre**: `back-target-group`
+    - **Tipo**: IP Addresses
+    - **Protocolo**: HTTP
+    - **Puerto de destino**: `8080`
+    - **Health Check**:
+      - **Protocolo**: HTTP
+      - **Path**: `/alive`
+    - **Protocolo de IP**: IPv4
+
+- **Servicio de ECS**
+  - Se creó un servicio en el cluster:
+    - **Nombre del servicio**: `back`
+    - **Tipo**: Replica
+    - **Task Definition**: `back` (última revisión)
+    - **Número de tareas deseadas**: 1
+    - **Load Balancer**: Asociado al `back-load-balancer`
+    - **Listener**: Puerto `8080` del balanceador
+    - **Target Group**: `back-target-group`
+    - **Periodo de gracia para healthcheck**: 30 segundos
+
+**Otros aspectos**  
+- Se configuraron las reglas de entrada del **Security Group** para permitir tráfico entrante por el puerto `8080`.
+- Se verificó el correcto funcionamiento accediendo mediante el **DNS público del Load Balancer** y realizando peticiones HTTP a la ruta `/alive`.
+- Se validó el estado **Running** de la tarea en ECS y los eventos de servicio mostraban un estado **Steady**.
+
+**Distribución de la infraestructura**  
+> Cliente → Load Balancer → Servicio ECS → Tareas ejecutando contenedores `back`
+
+**Ejecución de los servidores y puesta en marcha de los servicios**
+1. Crear y configurar el Cluster de ECS.
+2. Definir y registrar la Task Definition.
+3. Crear el Load Balancer y configurar el Target Group.
+4. Crear el Servicio de ECS uniendo los elementos anteriores.
+5. Abrir el puerto `8080` en el Security Group por defecto.
+6. Verificar el correcto estado del servicio y probar con `curl http://{DNS-Load-Balancer}/alive`.
