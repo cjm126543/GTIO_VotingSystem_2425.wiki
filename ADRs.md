@@ -912,3 +912,59 @@ El proceso seguido ha sido el siguiente:
 4. Crear el Servicio de ECS uniendo los elementos anteriores.
 5. Abrir el puerto `8080` en el Security Group por defecto.
 6. Verificar el correcto estado del servicio y probar con `curl http://{DNS-Load-Balancer}/alive`.
+
+***
+## ADR020_20250505_Herramienta_Y_Proceso_CI
+**Despliegue de servicios en AWS (BACK)**
+- Estado: Aprobado
+- Responsables: Iñigo Varela Martínez
+- Fecha: 05/05/2025
+
+**Contexto y Planteamiento del Problema**  
+Se requería establecer un mecanismo automatizado que garantizara la calidad y estabilidad del código fuente del microservicio Backend desarrollado en .NET. Este proceso debía ejecutarse en cada cambio relevante sobre la rama `test`, con el objetivo de validar la compilación, la calidad del código, las pruebas unitarias y la generación de artefactos listos para su despliegue.
+
+**Definición del flujo de CI con GitHub Actions**  
+El proceso de CI definido ejecuta una serie de pasos secuenciales que abarcan validaciones estáticas, pruebas y publicación:
+
+- **Activación del flujo**
+  - Se dispara al hacer `push` a la rama `test`.
+
+- **Configuración del entorno**
+  - **Sistema operativo**: `ubuntu-latest`
+  - **Versiones de .NET**: última versión disponible mediante `actions/setup-dotnet@v3`
+
+- **Pasos del flujo**
+  - **Checkout del repositorio**  
+    Se utiliza la acción oficial `actions/checkout@v4` para clonar el repositorio.
+  - **Restauración de dependencias**  
+    Se ejecuta `dotnet restore` sobre el proyecto `BackEnd/BackEnd/`.
+  - **Verificación de formato de código**  
+    Se utiliza `dotnet format --verify-no-changes`, permitiendo detectar diferencias de estilo sin bloquear el flujo.
+  - **Revisión de dependencias obsoletas**  
+    Se lanza `dotnet list package --outdated` como aviso informativo.
+  - **Compilación del proyecto**  
+    Se realiza con `dotnet build` en modo `Release` y sin restaurar de nuevo.
+  - **Ejecución de pruebas unitarias y cobertura**  
+    Las pruebas en `BackEnd/Test/` se ejecutan con recolección de cobertura (`--collect:"XPlat Code Coverage"`).
+  - **Subida de artefactos de cobertura**  
+    Se emplea `actions/upload-artifact@v4` para almacenar los resultados bajo el nombre `coverage-report`.
+  - **Publicación del proyecto**  
+    Se utiliza `dotnet publish` para generar los binarios en la carpeta `./publish`.
+  - **Subida del artefacto compilado**  
+    Se sube el contenido de `./publish` como artefacto `published-app`.
+
+**Resultados esperados**  
+- Detección temprana de errores de compilación.
+- Validación automática del formato de código.
+- Control de versiones de dependencias externas.
+- Ejecución de pruebas automatizadas con visibilidad de la cobertura.
+- Generación de artefactos listos para desplegar en AWS.
+
+**Esquema del flujo de CI**  
+> Push a rama `test` → Validaciones → Pruebas → Publicación → Artefactos generados
+
+**Ventajas**  
+- Automatización completa del ciclo de pruebas.
+- Mejora de la calidad del código mediante revisión continua.
+- Reducción de errores en etapas de despliegue gracias a la generación anticipada de binarios validados.
+- Posibilidad de integrarse fácilmente con futuros flujos de CD (Continuous Deployment).
