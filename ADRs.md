@@ -913,61 +913,78 @@ El proceso seguido ha sido el siguiente:
 5. Abrir el puerto `8080` en el Security Group por defecto.
 6. Verificar el correcto estado del servicio y probar con `curl http://{DNS-Load-Balancer}/alive`.
 
-***
-## ADR020_20250505_Herramienta_Y_Proceso_CI
+***## ADR020_20250505_Herramienta_Y_Proceso_CI
+
 **Herramientas y proceso de CI**
-- Estado: Aprobado
-- Responsables: Iñigo Varela Martínez
-- Fecha: 05/05/2025
+- **Estado:** Aprobado
+- **Responsables:** Iñigo Varela Martínez
+- **Fecha:** 05/05/2025
 
 **Contexto y Planteamiento del Problema**  
-Se requería establecer un mecanismo automatizado que garantizara la calidad y estabilidad del código fuente del microservicio Backend desarrollado en .NET. Este proceso debía ejecutarse en cada cambio relevante sobre la rama `test`, con el objetivo de validar la compilación, la calidad del código, las pruebas unitarias y la generación de artefactos listos para su despliegue.
+Se requería establecer un mecanismo automatizado que garantizara la calidad y estabilidad del código fuente del microservicio Backend desarrollado en .NET y la aplicación Frontend en Angular. Este proceso debía ejecutarse en cada cambio relevante sobre la rama `test`, con el objetivo de validar la compilación, la calidad del código, las pruebas unitarias y la generación de artefactos listos para su despliegue en ambos entornos.
+
+Para ello, se definió un flujo de **Integración Continua (CI)** basado en GitHub Actions que contempla validaciones estáticas, pruebas, compilación y publicación de artefactos tanto para el Backend como para el Frontend.
 
 **Definición del flujo de CI con GitHub Actions**  
-El proceso de CI definido ejecuta una serie de pasos secuenciales que abarcan validaciones estáticas, pruebas y publicación:
+El proceso de CI definido ejecuta una serie de pasos secuenciales que abarcan validaciones, pruebas y publicación:
 
 - **Activación del flujo**
   - Se dispara al hacer `push` a la rama `test`.
 
 - **Configuración del entorno**
-  - **Sistema operativo**: `ubuntu-latest`
-  - **Versiones de .NET**: última versión disponible mediante `actions/setup-dotnet@v3`
+  - **Sistema operativo:** `ubuntu-latest`
+  - **Versiones de .NET:** Última versión disponible mediante `actions/setup-dotnet@v3`
+  - **Versiones de Node.js:** `20` (instalado mediante `actions/setup-node@v3`)
 
-- **Pasos del flujo**
-  - **Checkout del repositorio**  
-    Se utiliza la acción oficial `actions/checkout@v4` para clonar el repositorio.
-  - **Restauración de dependencias**  
-    Se ejecuta `dotnet restore` sobre el proyecto `BackEnd/BackEnd/`.
-  - **Verificación de formato de código**  
-    Se utiliza `dotnet format --verify-no-changes`, permitiendo detectar diferencias de estilo sin bloquear el flujo.
-  - **Revisión de dependencias obsoletas**  
-    Se lanza `dotnet list package --outdated` como aviso informativo.
-  - **Compilación del proyecto**  
-    Se realiza con `dotnet build` en modo `Release` y sin restaurar de nuevo.
-  - **Ejecución de pruebas unitarias y cobertura**  
-    Las pruebas en `BackEnd/Test/` se ejecutan con recolección de cobertura (`--collect:"XPlat Code Coverage"`).
-  - **Subida de artefactos de cobertura**  
-    Se emplea `actions/upload-artifact@v4` para almacenar los resultados bajo el nombre `coverage-report`.
-  - **Publicación del proyecto**  
-    Se utiliza `dotnet publish` para generar los binarios en la carpeta `./publish`.
-  - **Subida del artefacto compilado**  
-    Se sube el contenido de `./publish` como artefacto `published-app`.
+**Pasos del flujo para Backend**
+- **Checkout del repositorio**  
+  Se utiliza la acción `actions/checkout@v4` para clonar el repositorio.
+- **Restauración de dependencias**  
+  Se ejecuta `dotnet restore` sobre el proyecto `BackEnd/BackEnd/`.
+- **Verificación de formato de código**  
+  Se utiliza `dotnet format --verify-no-changes`, permitiendo detectar diferencias de estilo sin bloquear el flujo.
+- **Revisión de dependencias obsoletas**  
+  Se ejecuta `dotnet list package --outdated` para verificar si hay paquetes desactualizados.
+- **Compilación del proyecto**  
+  Se realiza con `dotnet build` en modo `Release` y sin restaurar de nuevo.
+- **Ejecución de pruebas unitarias y cobertura**  
+  Se ejecuta `dotnet test` con recolección de cobertura (`--collect:"XPlat Code Coverage"`).
+- **Subida de artefactos de cobertura**  
+  Se emplea `actions/upload-artifact@v4` para almacenar los resultados bajo el nombre `coverage-report`.
+- **Publicación del proyecto**  
+  Se utiliza `dotnet publish` para generar los binarios en `./publish`.
+- **Subida del artefacto compilado**  
+  Se sube el contenido de `./publish` como artefacto `published-app`.
+
+**Pasos del flujo para Frontend**
+- **Checkout del repositorio**  
+  Se utiliza `actions/checkout@v4` para clonar el código fuente.
+- **Configuración del entorno**  
+  Se instala Node.js con `actions/setup-node@v3` (versión `20`).
+- **Instalación de dependencias**  
+  Se ejecuta `npm install` en la carpeta `front_GTIO_VotingSystem`.
+- **Ejecución de pruebas unitarias con cobertura**  
+  Se lanza `npm test -- --no-watch --browsers=ChromeHeadless --code-coverage` en Angular.
+- **Subida de reporte de cobertura**  
+  Se almacenan los resultados en `front_GTIO_VotingSystem/coverage/` usando `actions/upload-artifact@v4`.
 
 **Resultados esperados**  
-- Detección temprana de errores de compilación.
-- Validación automática del formato de código.
-- Control de versiones de dependencias externas.
-- Ejecución de pruebas automatizadas con visibilidad de la cobertura.
+- Detección temprana de errores de compilación en Backend y Frontend.
+- Validación automática del formato de código en ambas capas.
+- Control de versiones de dependencias externas en .NET y Node.js.
+- Ejecución automatizada de pruebas con visibilidad de cobertura en ambos entornos.
 - Generación de artefactos listos para desplegar en AWS.
 
 **Esquema del flujo de CI**  
-> Push a rama `test` → Validaciones → Pruebas → Publicación → Artefactos generados
+> Push a rama `test` → Validaciones → Pruebas → Publicación → Artefactos generados (Backend y Frontend)
 
 **Ventajas**  
-- Automatización completa del ciclo de pruebas.
-- Mejora de la calidad del código mediante revisión continua.
-- Reducción de errores en etapas de despliegue gracias a la generación anticipada de binarios validados.
-- Posibilidad de integrarse fácilmente con futuros flujos de CD (Continuous Deployment).
+- **Automatización completa** del ciclo de pruebas en Backend y Frontend.
+- **Mejora continua** de la calidad del código mediante revisión automatizada.
+- **Reducción de errores** en etapas de despliegue gracias a la generación anticipada de binarios validados.
+- **Flexibilidad** para futuras integraciones con flujos de CD (Continuous Deployment).
 
 **Herramientas empleadas en la Integración Continua (CI)**  
 - **GitHub Actions**: Plataforma de automatización de flujos de trabajo integrada con GitHub. Esto nos permite concatenar una serie de pasos para garantizar la integración continua de nuestro proyecto.
+- **.NET Core y Angular**: Tecnologías empleadas para el desarrollo del Backend y Frontend.
+- **Node.js**: Para la ejecución de pruebas y gestión de dependencias en el Frontend.
