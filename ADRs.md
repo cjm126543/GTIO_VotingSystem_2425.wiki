@@ -913,7 +913,7 @@ El proceso seguido ha sido el siguiente:
 5. Abrir el puerto `8080` en el Security Group por defecto.
 6. Verificar el correcto estado del servicio y probar con `curl http://{DNS-Load-Balancer}/alive`.
 
-***## ADR020_20250505_Herramienta_Y_Proceso_CI
+## ADR020_20250505_Herramienta_Y_Proceso_CI
 
 **Herramientas y proceso de CI**
 - **Estado:** Aprobado
