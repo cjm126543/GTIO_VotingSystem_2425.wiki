@@ -1024,6 +1024,11 @@ A la hora de llevar a cabo el despliegue automatizado, requerimos de algún tipo
 **Herramienta escogida**  
 Por petición del cliente (de Javier) se usará Terraform. Pueden encontrarse todas las estructuras y scripts concretos en nuestro repositorio.
 
+**Esquema de despliegue**
+![despliegue_schema](https://github.com/user-attachments/assets/70342099-dab4-4c19-8c77-6de5c83a01da)
+
+**Problemas encontrados**
+Principalmente el servicio de kong no consigue desplegarse en un cluster ECS generado por terraform. Parece ser que las dependencias no están bien implementadas, resta seguir probando que orden de despliegue debe seguirse en este caso y como se debe comprobar que la instancia de base de datos esta bien desplegada antes de llamar al api gateway.
 
 ***
 ## ADR023_20250520_EstimacionDeCostesDelProyecto
