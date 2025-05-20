@@ -988,3 +988,37 @@ El proceso de CI definido ejecuta una serie de pasos secuenciales que abarcan va
 - **GitHub Actions**: Plataforma de automatización de flujos de trabajo integrada con GitHub. Esto nos permite concatenar una serie de pasos para garantizar la integración continua de nuestro proyecto.
 - **.NET Core y Angular**: Tecnologías empleadas para el desarrollo del Backend y Frontend.
 - **Node.js**: Para la ejecución de pruebas y gestión de dependencias en el Frontend.
+
+
+## ADR021_20250520_Métricas
+
+**Métricas**
+- **Estado:** Aprobado
+- **Responsables:** Miguel Sagaseta de Ilúrdoz
+- **Fecha:** 20/05/2025
+
+**Contexto y Planteamiento del Problema**  
+Necesitamos de alguna herramienta que nos permita, de forma rápida y eficiente, conocer el estado general de nuestro sistema. Para ello, se investigan distintas herramientas de obtención de métricas.
+
+**Herramienta escogida**  
+Por petición del cliente (de Javier) se usará Grafana.
+
+**Problemas encontrados**  
+Nuestras cuentas de AWS no cuentan con los permisos suficientes para conectar con éxito Grafana a nuestros servicios desplegados en la nube de Amazon. Por este motivo, se opta por llevar a cabo el siguiente proceso:
+ > Para medidas de carácter más general, como uso de CPU, comprobación de que las máquinas están encendidas y demás, se usa CloudWatch. La herramienta propia de AWS nos permite facilmente observar todas estas métricas y no requiere permisos adicionales.
+ > Seguimos usando Grafana, aunque en este caso para datos más concretos. Lo que hacemos es obtener una serie de ficheros JSON y CSV de CloudWatch y pasárselos a Grafana. Desde ahí, preparamos una serie de consultas que nos devuelvan información útil, como cuáles han sido las últimas llamadas a cada servicio, el número de consultas de BBDD etc. Pueden consultar el panel de Grafana [aquí.](https://frikiseta.grafana.net/d/e6e2c321-068d-4cf0-9990-b8d0c2a831d4/logs-gtio?orgId=1&from=2025-05-19T08%3A29%3A39.327Z&to=2025-05-19T20%3A29%3A39.327Z&timezone=browser&tab=transformations&src=hg_notification_trial)
+
+
+## ADR022_20250520_Terraform
+
+**Terraform**
+- **Estado:** Aprobado
+- **Responsables:** Carlos Jimeno
+- **Fecha:** 20/05/2025
+
+**Contexto y Planteamiento del Problema**  
+A la hora de llevar a cabo el despliegue automatizado, requerimos de algún tipo de herramienta que nos ahorre el trabajo de tener que levantar todas las distintas instancias de AWS cada vez que queremos desplegar el servicio.
+
+**Herramienta escogida**  
+Por petición del cliente (de Javier) se usará Terraform. Pueden encontrarse todas las estructuras y scripts concretos en nuestro repositorio.
+
