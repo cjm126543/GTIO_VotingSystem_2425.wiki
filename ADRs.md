@@ -990,6 +990,8 @@ El proceso de CI definido ejecuta una serie de pasos secuenciales que abarcan va
 - **Node.js**: Para la ejecución de pruebas y gestión de dependencias en el Frontend.
 
 
+***
+
 ## ADR021_20250520_Métricas
 
 **Métricas**
@@ -1008,7 +1010,7 @@ Nuestras cuentas de AWS no cuentan con los permisos suficientes para conectar co
  > Para medidas de carácter más general, como uso de CPU, comprobación de que las máquinas están encendidas y demás, se usa CloudWatch. La herramienta propia de AWS nos permite facilmente observar todas estas métricas y no requiere permisos adicionales.
  > Seguimos usando Grafana, aunque en este caso para datos más concretos. Lo que hacemos es obtener una serie de ficheros JSON y CSV de CloudWatch y pasárselos a Grafana. Desde ahí, preparamos una serie de consultas que nos devuelvan información útil, como cuáles han sido las últimas llamadas a cada servicio, el número de consultas de BBDD etc. Pueden consultar el panel de Grafana [aquí.](https://frikiseta.grafana.net/d/e6e2c321-068d-4cf0-9990-b8d0c2a831d4/logs-gtio?orgId=1&from=2025-05-19T08%3A29%3A39.327Z&to=2025-05-19T20%3A29%3A39.327Z&timezone=browser&tab=transformations&src=hg_notification_trial)
 
-
+***
 ## ADR022_20250520_Terraform
 
 **Terraform**
@@ -1021,4 +1023,90 @@ A la hora de llevar a cabo el despliegue automatizado, requerimos de algún tipo
 
 **Herramienta escogida**  
 Por petición del cliente (de Javier) se usará Terraform. Pueden encontrarse todas las estructuras y scripts concretos en nuestro repositorio.
+
+
+***
+## ADR023_20250520_EstimacionDeCostesDelProyecto
+**Estimación de costes del proyecto**
+- Estado: Aprobado
+- Responsables: David Muñoz
+- Fecha: 20/05/2025
+
+**Contexto y Planteamiento del Problema**
+
+Durante la planificación del desarrollo del sistema de votación, se ha realizado una estimación detallada de los costes mensuales y anuales asociados tanto a la infraestructura en la nube como a los recursos humanos y materiales necesarios. Esta estimación es clave para la evaluación de la viabilidad del proyecto y su sostenibilidad económica.
+
+**Factores en la Decisión**
+- Costes de infraestructura (AWS): uso de ECS, EC2, RDS, almacenamiento y otros servicios
+- Costes de personal: salarios, cotizaciones y seguros
+- Costes de equipamiento necesario para el equipo de desarrollo
+
+**Opciones Consideradas**
+- Infraestructura cloud escalable con recursos compartidos entre 3 entornos
+- Equipo de desarrollo formado por 5 personas
+
+**Decisión**
+
+Se aprueba el presupuesto estimado, con un coste anual total de **150.721,83 €**, considerando los gastos detallados a continuación.
+
+**Consecuencias**
+- La inversión inicial permite establecer una infraestructura sólida y escalable
+- El modelo cloud facilitará la gestión de distintos entornos (producción, desarrollo, pruebas)
+- Los recursos asignados al equipo cubren adecuadamente sus necesidades técnicas y legales
+
+**Desglose de Costes**
+
+### Infraestructura AWS (mensual)
+| Recurso                        | Cantidad | Coste mensual (€) |
+|-------------------------------|----------|-------------------|
+| ECS Clusters                  | 3        | 0,00              |
+| EC2 t2.small                  | 7        | 100,80            |
+| RDS db.t3.small Multi-AZ     | 1        | 31,68             |
+| RDS Read Replica (t3.small)  | 1        | 31,68             |
+| RDS SSD Storage (20GB)       | 1        | 1,584             |
+| Load Balancer ALB (x2)       | 2        | 32,40             |
+| ECR Privado (738,55 MB)      | 0,7212   | 51,93             |
+| Secrets Manager              | 1        | 0,432             |
+| **Subtotal mensual AWS**     | -        | **250,50**        |
+| **Total 3 entornos**         | -        | **751,51**        |
+
+### Costes del equipo (mensual)
+| Concepto                      | Cantidad | Coste por Ud/mes (€) | Coste mensual (€) |
+|------------------------------|----------|------------------------|-------------------|
+| Salario bruto mensual        | 5        | 1500                   | 7500              |
+| Cotizaciones SS              | 5        | 458,6                  | 2293              |
+| Seguro obligatorio mensual   | 5        | 3,33                   | 16,65             |
+| Equipo informático (único)   | 5        | 500                    | 2500              |
+| **Subtotal mensual equipo**  | -        | -                      | **12.309,65**     |
+
+### Total anual estimado
+
+| Concepto                    | Coste anual (€) |
+|----------------------------|-----------------|
+| Infraestructura AWS        | 751,51 × 12 = 9.018,12 |
+| Equipo de desarrollo       | 12.309,65 × 12 = 147.715,80 |
+| **Total anual**            | **150.721,83**   |
+
+**Ventajas y Desventajas**
+
+### Infraestructura AWS
+**Ventajas**
+- Alta escalabilidad y disponibilidad
+- Gestión centralizada de recursos
+- Facilidad para gestionar entornos separados
+
+**Desventajas**
+- Dependencia de proveedor cloud
+- Costes acumulativos en servicios gestionados
+
+### Recursos Humanos y Materiales
+**Ventajas**
+- Equipo suficientemente dimensionado
+- Coste laboral dentro del rango esperado para perfiles técnicos
+- Pago único en equipamiento reduce costes mensuales
+
+**Desventajas**
+- Inversión inicial alta en equipo informático
+- Costes fijos mensuales significativos que no varían según carga de trabajo
+
 
