@@ -174,3 +174,53 @@ Es escalable y elástica porque el clúster puede ajustar dinámicamente el núm
 > > Una base de datos Microsoft SQL Server levantada en un RDS.
 
 Para más información, puede referirse a [ADR018_20250504_Costes_Infraestructura_Clústeres_Servicios_RDS_AWS](https://github.com/cjm126543/GTIO_VotingSystem_2425/wiki/ADRs).
+
+
+***
+
+# RFP 
+- [RFP. Proyecto Votación - Metodologías de Gestión](#rfp-proyecto-votación---metodologías-de-gestión)
+  - [Contexto](#contexto)
+  - [Objetivo](#objetivo)
+  - [Puntos clave](#puntos-clave)
+    - [Sistema funcionando en AWS](#sistema-funcionando-en-aws)
+    - [Infraestructura Terraform](#infraestructura-terraform)
+    - [Sistema de métricas](#sistema-de-metricas)
+    - [Costes y entornos](#costes-y-entornos)
+
+## Contexto
+
+En un mundo tecnológico en constante cambio, la empresa Bermejo inc. (en adelante el cliente) abre la convocatoria para la compra del proyecto votación con el que dará servicio los próximos 7 años.
+
+Los proyectos licitadores deberán incluir todas las características exigidas en los RFI publicados anteriormente, junto con la capacidad de funcionar en una nube pública, obligatoriamente AWS y un sistema de métricas que permitan evaluar el comportamiento del servicio.
+
+Uno de las diferencias fundamentales de este RFP respecto a los RFI anteriores es la necesidad de conocer los costes de la solución completa al detalle, y desglosados según los siguientes parámetros:
+
+    Solución Cloud:
+        Entorno de desarrollo
+        Entorno de preproducción
+        Entorno de producción
+    Entornos de desarrollo locales
+    Costes de CI/CD
+    Costes en RRHH. Miembros del equipo
+    Otros costes en licencias/infraestructuras
+
+El coste de la solución será uno de los parámetros (aunque no el único) a la hora de decidir el ganador de la convocatoria. Más información en la sección: Evaluación
+
+## Objetivo
+
+El Objetivo de este RFP consiste en establecer la bases para la convocatoria de la compra del proyecto votación. Es obligatorio haber participado en los tres RFI anteriores.
+
+## Puntos clave
+
+### Sistema funcionando en AWS
+> Tal y como se puede comprobar en el [RFI anterior](https://github.com/GTIOVotingSystem2425/GTIO_VotingSystem_2425/wiki/RFIs#rfi-iii) nuestro sistema se encuentra correctamente diseñado, montado y funcionando en AWS. También es posible consultar una demo de este sistema [aquí.](https://www.youtube.com/watch?v=wjwT8Wa5O5c) Para más información, puede referirse al ADR correspondiente [ADR019_20250505_Despliegue_Servicios_AWS_Back](https://github.com/GTIOVotingSystem2425/GTIO_VotingSystem_2425/wiki/ADRs#adr019_20250505_despliegue_servicios_aws_back)
+
+### Infraestructura en Terraform
+> Pendiente de redactar por Carlos. Para más información, puede referirse a la ADR correspondiente [ADR022_20250520_Terraform](https://github.com/GTIOVotingSystem2425/GTIO_VotingSystem_2425/wiki/ADRs#adr022_20250520_terraform)
+
+### Sistema de métricas
+> A petición del cliente, es necesario establecer algún sistema a través del cual podamos conocer, rápidamente, el estado de toda nuestra infraestructura desplegada en AWS. Hacemos uso de dos herramientas. En primer lugar CloudWatch, con el cual podemos conocer datos genéricos como si las máquinas están encendidas, su uso de CPU, etc. Esta información no ha sido posible de trasladar a Grafana por cuestiones de permisos. En cualquier caso, sí que hemos usado Grafana para otras cuestiones, como el tratamiento de los logs y la obtención de algunas métricas de interés. Para más información, puede referirse a la ADR correspondiente [ADR021_20250520_Métricas](https://github.com/GTIOVotingSystem2425/GTIO_VotingSystem_2425/wiki/ADRs#adr021_20250520_m%C3%A9tricas)
+
+### Costes y entorno
+> Durante la planificación del desarrollo del sistema de votación, se ha realizado una estimación detallada de los costes mensuales y anuales asociados tanto a la infraestructura en la nube como a los recursos humanos y materiales necesarios. Esta estimación es clave para la evaluación de la viabilidad del proyecto y su sostenibilidad económica.. Para más información, puede referirse a la ADR correspondiente [ADR023_20250520_EstimacionDeCostesDelProyecto](https://github.com/GTIOVotingSystem2425/GTIO_VotingSystem_2425/wiki/ADRs#adr023_20250520_estimaciondecostesdelproyecto)
